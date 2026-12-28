@@ -1,0 +1,1052 @@
+[
+  {
+    "key": "Kerr63",
+    "doi": "10.1103/physrevlett.11.237",
+    "authors": [
+      "Roy P. Kerr"
+    ],
+    "author_count": 1,
+    "title": "Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics",
+    "journal": "Physical Review Letters",
+    "volume": "11",
+    "issue": "5",
+    "page": "237-238",
+    "year": 1963
+  },
+  {
+    "key": "Newman65",
+    "doi": "10.1063/1.1704351",
+    "authors": [
+      "E. T. Newman",
+      "E. Couch",
+      "K. Chinnapared",
+      "A. Exton",
+      "A. Prakash",
+      "R. Torrence"
+    ],
+    "author_count": 6,
+    "title": "Metric of a Rotating, Charged Mass",
+    "journal": "Journal of Mathematical Physics",
+    "volume": "6",
+    "issue": "6",
+    "page": "918-919",
+    "year": 1965
+  },
+  {
+    "key": "Carter68",
+    "doi": "10.1103/physrev.174.1559",
+    "authors": [
+      "Brandon Carter"
+    ],
+    "author_count": 1,
+    "title": "Global Structure of the Kerr Family of Gravitational Fields",
+    "journal": "Physical Review",
+    "volume": "174",
+    "issue": "5",
+    "page": "1559-1571",
+    "year": 1968
+  },
+  {
+    "key": "WalkerPenrose70",
+    "doi": "10.1007/bf01649445",
+    "authors": [
+      "Martin Walker",
+      "Roger Penrose"
+    ],
+    "author_count": 2,
+    "title": "On quadratic first integrals of the geodesic equations for type {22} spacetimes",
+    "journal": "Communications in Mathematical Physics",
+    "volume": "18",
+    "issue": "4",
+    "page": "265-274",
+    "year": 1970
+  },
+  {
+    "key": "Christodoulou70",
+    "doi": "10.1103/physrevlett.25.1596",
+    "authors": [
+      "Demetrios Christodoulou"
+    ],
+    "author_count": 1,
+    "title": "Reversible and Irreversible Transformations in Black-Hole Physics",
+    "journal": "Physical Review Letters",
+    "volume": "25",
+    "issue": "22",
+    "page": "1596-1597",
+    "year": 1970
+  },
+  {
+    "key": "ChristodoulouRuffini71",
+    "doi": "10.1103/physrevd.4.3552",
+    "authors": [
+      "Demetrios Christodoulou",
+      "Remo Ruffini"
+    ],
+    "author_count": 2,
+    "title": "Reversible Transformations of a Charged Black Hole",
+    "journal": "Physical Review D",
+    "volume": "4",
+    "issue": "12",
+    "page": "3552-3555",
+    "year": 1971
+  },
+  {
+    "key": "PenroseFloyd71",
+    "doi": "10.1038/physci229177a0",
+    "authors": [
+      "R. PENROSE",
+      "R. M. FLOYD"
+    ],
+    "author_count": 2,
+    "title": "Extraction of Rotational Energy from a Black Hole",
+    "journal": "Nature Physical Science",
+    "volume": "229",
+    "issue": "6",
+    "page": "177-179",
+    "year": 1971
+  },
+  {
+    "key": "Hawking71Area",
+    "doi": "10.1103/physrevlett.26.1344",
+    "authors": [
+      "S. W. Hawking"
+    ],
+    "author_count": 1,
+    "title": "Gravitational Radiation from Colliding Black Holes",
+    "journal": "Physical Review Letters",
+    "volume": "26",
+    "issue": "21",
+    "page": "1344-1346",
+    "year": 1971
+  },
+  {
+    "key": "BardeenPressTeukolsky72",
+    "doi": "10.1086/151796",
+    "authors": [
+      "James M. Bardeen",
+      "William H. Press",
+      "Saul A. Teukolsky"
+    ],
+    "author_count": 3,
+    "title": "Rotating Black Holes: Locally Nonrotating Frames, Energy Extraction, and Scalar Synchrotron Radiation",
+    "journal": "The Astrophysical Journal",
+    "volume": "178",
+    "issue": "",
+    "page": "347",
+    "year": 1972
+  },
+  {
+    "key": "Teukolsky73",
+    "doi": "10.1086/152444",
+    "authors": [
+      "Saul A. Teukolsky"
+    ],
+    "author_count": 1,
+    "title": "Perturbations of a Rotating Black Hole. I. Fundamental Equations for Gravitational, Electromagnetic, and Neutrino-Field Perturbations",
+    "journal": "The Astrophysical Journal",
+    "volume": "185",
+    "issue": "",
+    "page": "635",
+    "year": 1973
+  },
+  {
+    "key": "Wald74",
+    "doi": "10.1103/physrevd.10.1680",
+    "authors": [
+      "Robert M. Wald"
+    ],
+    "author_count": 1,
+    "title": "Black hole in a uniform magnetic field",
+    "journal": "Physical Review D",
+    "volume": "10",
+    "issue": "6",
+    "page": "1680-1685",
+    "year": 1974
+  },
+  {
+    "key": "KingLasotaKundt75",
+    "doi": "10.1103/physrevd.12.3037",
+    "authors": [
+      "A. R. King",
+      "J. P. Lasota",
+      "W. Kundt"
+    ],
+    "author_count": 3,
+    "title": "Black holes and magnetic fields",
+    "journal": "Physical Review D",
+    "volume": "12",
+    "issue": "10",
+    "page": "3037-3042",
+    "year": 1975
+  },
+  {
+    "key": "BlandfordZnajek77",
+    "doi": "10.1093/mnras/179.3.433",
+    "authors": [
+      "R. D. Blandford",
+      "R. L. Znajek"
+    ],
+    "author_count": 2,
+    "title": "Electromagnetic extraction of energy from Kerr black holes",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "179",
+    "issue": "3",
+    "page": "433-456",
+    "year": 1977
+  },
+  {
+    "key": "MacdonaldThorne82",
+    "doi": "10.1093/mnras/198.2.345",
+    "authors": [
+      "D. MacDonald",
+      "K. S. Thorne"
+    ],
+    "author_count": 2,
+    "title": "Black-hole electrodynamics: an absolute-space/universal-time formulation*",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "198",
+    "issue": "2",
+    "page": "345-382",
+    "year": 1982
+  },
+  {
+    "key": "BlandfordPayne82",
+    "doi": "10.1093/mnras/199.4.883",
+    "authors": [
+      "R. D. Blandford",
+      "D. G. Payne"
+    ],
+    "author_count": 2,
+    "title": "Hydromagnetic flows from accretion discs and the production of radio jets",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "199",
+    "issue": "4",
+    "page": "883-903",
+    "year": 1982
+  },
+  {
+    "key": "BicakJanis85",
+    "doi": "10.1093/mnras/212.4.899",
+    "authors": [
+      "J. Bi\u00a0ak",
+      "V. Jani"
+    ],
+    "author_count": 2,
+    "title": "Magnetic fluxes across black holes",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "212",
+    "issue": "4",
+    "page": "899-915",
+    "year": 1985
+  },
+  {
+    "key": "Chandrasekhar83",
+    "doi": "10.1093/oso/9780198503705.001.0001",
+    "authors": [
+      "S Chandrasekhar"
+    ],
+    "author_count": 1,
+    "title": "The Mathematical Theory of Black Holes",
+    "journal": "",
+    "volume": "",
+    "issue": "",
+    "page": "",
+    "year": 1998
+  },
+  {
+    "key": "NarayanYi94",
+    "doi": "10.1086/187381",
+    "authors": [
+      "Ramesh Narayan",
+      "Insu Yi"
+    ],
+    "author_count": 2,
+    "title": "Advection-dominated accretion: A self-similar solution",
+    "journal": "The Astrophysical Journal",
+    "volume": "428",
+    "issue": "",
+    "page": "L13",
+    "year": 1994
+  },
+  {
+    "key": "BlandfordBegelman99",
+    "doi": "10.1046/j.1365-8711.1999.02358.x",
+    "authors": [
+      "R. D. Blandford",
+      "M. C. Begelman"
+    ],
+    "author_count": 2,
+    "title": "On the fate of gas accreting at a low rate on to a black hole",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "303",
+    "issue": "1",
+    "page": "L1-L5",
+    "year": 1999
+  },
+  {
+    "key": "FalckeMeliaAgol00",
+    "doi": "10.1086/312423",
+    "authors": [
+      "Heino Falcke",
+      "Fulvio Melia",
+      "Eric Agol"
+    ],
+    "author_count": 3,
+    "title": "Viewing the Shadow of the Black Hole at the Galactic Center",
+    "journal": "The Astrophysical Journal",
+    "volume": "528",
+    "issue": "1",
+    "page": "L13-L16",
+    "year": 2000
+  },
+  {
+    "key": "Komissarov01",
+    "doi": "10.1046/j.1365-8711.2001.04863.x",
+    "authors": [
+      "S. S. Komissarov"
+    ],
+    "author_count": 1,
+    "title": "Direct numerical simulations of the Blandford-Znajek effect",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "326",
+    "issue": "3",
+    "page": "L41-L44",
+    "year": 2001
+  },
+  {
+    "key": "Teo03",
+    "doi": "10.1023/a:1026286607562",
+    "authors": [
+      "Edward Teo"
+    ],
+    "author_count": 1,
+    "title": "Spherical Photon Orbits Around a Kerr Black Hole",
+    "journal": "General Relativity and Gravitation",
+    "volume": "35",
+    "issue": "11",
+    "page": "1909-1926",
+    "year": 2003
+  },
+  {
+    "key": "NarayanIgumenshchevAbramowicz03",
+    "doi": "10.1093/pasj/55.6.l69",
+    "authors": [
+      "Ramesh Narayan",
+      "Igor V. Igumenshchev",
+      "Marek A. Abramowicz"
+    ],
+    "author_count": 3,
+    "title": "Magnetically Arrested Disk: an Energetically Efficient Accretion Flow",
+    "journal": "Publications of the Astronomical Society of Japan",
+    "volume": "55",
+    "issue": "6",
+    "page": "L69-L72",
+    "year": 2003
+  },
+  {
+    "key": "Komissarov04",
+    "doi": "10.1111/j.1365-2966.2004.07598.x",
+    "authors": [
+      "S. S. Komissarov"
+    ],
+    "author_count": 1,
+    "title": "Electrodynamics of black hole magnetospheres",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "350",
+    "issue": "2",
+    "page": "427-448",
+    "year": 2004
+  },
+  {
+    "key": "McKinneyGammie04",
+    "doi": "10.1086/422244",
+    "authors": [
+      "Jonathan C. McKinney",
+      "Charles F. Gammie"
+    ],
+    "author_count": 2,
+    "title": "A Measurement of the Electromagnetic Luminosity of a Kerr Black Hole",
+    "journal": "The Astrophysical Journal",
+    "volume": "611",
+    "issue": "2",
+    "page": "977-995",
+    "year": 2004
+  },
+  {
+    "key": "KomissarovMcKinney07",
+    "doi": "10.1111/j.1745-3933.2007.00301.x",
+    "authors": [
+      "S. S. Komissarov",
+      "Jonathan C. McKinney"
+    ],
+    "author_count": 2,
+    "title": "The \u2018Meissner effect\u2019 and the Blandford\u2014Znajek mechanism in conductive black hole magnetospheres",
+    "journal": "Monthly Notices of the Royal Astronomical Society: Letters",
+    "volume": "377",
+    "issue": "1",
+    "page": "L49-L53",
+    "year": 2007
+  },
+  {
+    "key": "Cardoso09Lyapunov",
+    "doi": "10.1103/physrevd.79.064016",
+    "authors": [
+      "Vitor Cardoso",
+      "Alex S. Miranda",
+      "Emanuele Berti",
+      "Helvi Witek",
+      "Vilson T. Zanchin"
+    ],
+    "author_count": 5,
+    "title": "Geodesic stability, Lyapunov exponents, and quasinormal modes",
+    "journal": "Physical Review D",
+    "volume": "79",
+    "issue": "6",
+    "page": "064016",
+    "year": 2009
+  },
+  {
+    "key": "Tchekhovskoy10",
+    "doi": "10.1088/0004-637x/711/1/50",
+    "authors": [
+      "Alexander Tchekhovskoy",
+      "Ramesh Narayan",
+      "Jonathan C. McKinney"
+    ],
+    "author_count": 3,
+    "title": "BLACK HOLE SPIN AND THE RADIO LOUD/QUIET DICHOTOMY OF ACTIVE GALACTIC NUCLEI",
+    "journal": "The Astrophysical Journal",
+    "volume": "711",
+    "issue": "1",
+    "page": "50-63",
+    "year": 2010
+  },
+  {
+    "key": "JohannsenPsaltis10",
+    "doi": "10.1088/0004-637x/718/1/446",
+    "authors": [
+      "Tim Johannsen",
+      "Dimitrios Psaltis"
+    ],
+    "author_count": 2,
+    "title": "TESTING THE NO-HAIR THEOREM WITH OBSERVATIONS IN THE ELECTROMAGNETIC SPECTRUM. II. BLACK HOLE IMAGES",
+    "journal": "The Astrophysical Journal",
+    "volume": "718",
+    "issue": "1",
+    "page": "446-454",
+    "year": 2010
+  },
+  {
+    "key": "Tchekhovskoy11MAD",
+    "doi": "10.1111/j.1745-3933.2011.01147.x",
+    "authors": [
+      "Alexander Tchekhovskoy",
+      "Ramesh Narayan",
+      "Jonathan C. McKinney"
+    ],
+    "author_count": 3,
+    "title": "Efficient generation of jets from magnetically arrested accretion on a rapidly spinning black hole",
+    "journal": "Monthly Notices of the Royal Astronomical Society: Letters",
+    "volume": "418",
+    "issue": "1",
+    "page": "L79-L83",
+    "year": 2011
+  },
+  {
+    "key": "McKinneyTchekhovskoyBlandford12",
+    "doi": "10.1111/j.1365-2966.2012.21074.x",
+    "authors": [
+      "Jonathan C. McKinney",
+      "Alexander Tchekhovskoy",
+      "Roger D. Blandford"
+    ],
+    "author_count": 3,
+    "title": "General relativistic magnetohydrodynamic simulations of magnetically choked accretion flows around black holes",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "423",
+    "issue": "4",
+    "page": "3083-3117",
+    "year": 2012
+  },
+  {
+    "key": "Penna14Meissner",
+    "doi": "10.1103/physrevd.89.104057",
+    "authors": [
+      "Robert F. Penna"
+    ],
+    "author_count": 1,
+    "title": "Black hole Meissner effect and Blandford-Znajek jets",
+    "journal": "Physical Review D",
+    "volume": "89",
+    "issue": "10",
+    "page": "104057",
+    "year": 2014
+  },
+  {
+    "key": "NathanailContopoulos14",
+    "doi": "10.1088/0004-637x/788/2/186",
+    "authors": [
+      "Antonios Nathanail",
+      "Ioannis Contopoulos"
+    ],
+    "author_count": 2,
+    "title": "BLACK HOLE MAGNETOSPHERES",
+    "journal": "The Astrophysical Journal",
+    "volume": "788",
+    "issue": "2",
+    "page": "186",
+    "year": 2014
+  },
+  {
+    "key": "GrallaJacobson14",
+    "doi": "10.1093/mnras/stu1690",
+    "authors": [
+      "Samuel E. Gralla",
+      "Ted Jacobson"
+    ],
+    "author_count": 2,
+    "title": "Spacetime approach to force-free magnetospheres",
+    "journal": "Monthly Notices of the Royal Astronomical Society",
+    "volume": "445",
+    "issue": "3",
+    "page": "2500-2534",
+    "year": 2014
+  },
+  {
+    "key": "GrallaLupsascaPhilipp16",
+    "doi": "10.1103/physrevd.93.044038",
+    "authors": [
+      "Samuel E. Gralla",
+      "Alexandru Lupsasca",
+      "Maria J. Rodriguez"
+    ],
+    "author_count": 3,
+    "title": "Electromagnetic jets from stars and black holes",
+    "journal": "Physical Review D",
+    "volume": "93",
+    "issue": "4",
+    "page": "044038",
+    "year": 2016
+  },
+  {
+    "key": "Walker18M87Jet",
+    "doi": "10.3847/1538-4357/aaafcc",
+    "authors": [
+      "R. Craig Walker",
+      "Philip E. Hardee",
+      "Frederick B. Davies",
+      "Chun Ly",
+      "William Junor"
+    ],
+    "author_count": 5,
+    "title": "The Structure and Dynamics of the Subparsec Jet in M87 Based on 50 VLBA Observations over 17 Years at 43 GHz",
+    "journal": "The Astrophysical Journal",
+    "volume": "855",
+    "issue": "2",
+    "page": "128",
+    "year": 2018
+  },
+  {
+    "key": "GRAVITY18",
+    "doi": "10.1051/0004-6361/201833718",
+    "authors": [
+      "",
+      "R. Abuter",
+      "A. Amorim",
+      "N. Anugu",
+      "M. Baub\u00f6ck",
+      "M. Benisty",
+      "J. P. Berger",
+      "N. Blind",
+      "H. Bonnet",
+      "W. Brandner"
+    ],
+    "author_count": 98,
+    "title": "Detection of the gravitational redshift in the orbit of the star S2 near the Galactic centre massive black hole",
+    "journal": "Astronomy &amp; Astrophysics",
+    "volume": "615",
+    "issue": "",
+    "page": "L15",
+    "year": 2018
+  },
+  {
+    "key": "Do19SgrA",
+    "doi": "10.1126/science.aav8137",
+    "authors": [
+      "Tuan Do",
+      "Aurelien Hees",
+      "Andrea Ghez",
+      "Gregory D. Martinez",
+      "Devin S. Chu",
+      "Siyao Jia",
+      "Shoko Sakai",
+      "Jessica R. Lu",
+      "Abhimat K. Gautam",
+      "Kelly Kosmo O\u2019Neil"
+    ],
+    "author_count": 29,
+    "title": "Relativistic redshift of the star S0-2 orbiting the Galactic Center supermassive black hole",
+    "journal": "Science",
+    "volume": "365",
+    "issue": "6454",
+    "page": "664-668",
+    "year": 2019
+  },
+  {
+    "key": "EHT19M87I",
+    "doi": "10.3847/2041-8213/ab0ec7",
+    "authors": [
+      "",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Anne-Kathrin Baczko",
+      "David Ball",
+      "Mislav Balokovi\u0107",
+      "John Barrett"
+    ],
+    "author_count": 349,
+    "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "875",
+    "issue": "1",
+    "page": "L1",
+    "year": 2019
+  },
+  {
+    "key": "EHT19M87V",
+    "doi": "10.3847/2041-8213/ab0f43",
+    "authors": [
+      "",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Anne-Kathrin Baczko",
+      "David Ball",
+      "Mislav Balokovi\u0107",
+      "John Barrett"
+    ],
+    "author_count": 222,
+    "title": "First M87 Event Horizon Telescope Results. V. Physical Origin of the Asymmetric Ring",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "875",
+    "issue": "1",
+    "page": "L5",
+    "year": 2019
+  },
+  {
+    "key": "EHT19M87VI",
+    "doi": "10.3847/2041-8213/ab1141",
+    "authors": [
+      "",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Anne-Kathrin Baczko",
+      "David Ball",
+      "Mislav Balokovi\u0107",
+      "John Barrett"
+    ],
+    "author_count": 215,
+    "title": "First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Central Black Hole",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "875",
+    "issue": "1",
+    "page": "L6",
+    "year": 2019
+  },
+  {
+    "key": "GrallaHolzWald19",
+    "doi": "10.1103/physrevd.100.024018",
+    "authors": [
+      "Samuel E. Gralla",
+      "Daniel E. Holz",
+      "Robert M. Wald"
+    ],
+    "author_count": 3,
+    "title": "Black hole shadows, photon rings, and lensing rings",
+    "journal": "Physical Review D",
+    "volume": "100",
+    "issue": "2",
+    "page": "024018",
+    "year": 2019
+  },
+  {
+    "key": "Johnson20PhotonRing",
+    "doi": "10.1126/sciadv.aaz1310",
+    "authors": [
+      "Michael D. Johnson",
+      "Alexandru Lupsasca",
+      "Andrew Strominger",
+      "George N. Wong",
+      "Shahar Hadar",
+      "Daniel Kapec",
+      "Ramesh Narayan",
+      "Andrew Chael",
+      "Charles F. Gammie",
+      "Peter Galison"
+    ],
+    "author_count": 17,
+    "title": "Universal interferometric signatures of a black hole\u2019s photon ring",
+    "journal": "Science Advances",
+    "volume": "6",
+    "issue": "12",
+    "page": "eaaz1310",
+    "year": 2020
+  },
+  {
+    "key": "GrallaLupsasca20",
+    "doi": "10.1103/physrevd.101.044031",
+    "authors": [
+      "Samuel E. Gralla",
+      "Alexandru Lupsasca"
+    ],
+    "author_count": 2,
+    "title": "Lensing by Kerr black holes",
+    "journal": "Physical Review D",
+    "volume": "101",
+    "issue": "4",
+    "page": "044031",
+    "year": 2020
+  },
+  {
+    "key": "GrallaLupsascaMarrone20",
+    "doi": "10.1103/physrevd.102.124004",
+    "authors": [
+      "Samuel E. Gralla",
+      "Alexandru Lupsasca",
+      "Daniel P. Marrone"
+    ],
+    "author_count": 3,
+    "title": "The shape of the black hole photon ring: A precise test of strong-field general relativity",
+    "journal": "Physical Review D",
+    "volume": "102",
+    "issue": "12",
+    "page": "124004",
+    "year": 2020
+  },
+  {
+    "key": "Himwich20Polarization",
+    "doi": "10.1103/physrevd.101.084020",
+    "authors": [
+      "Elizabeth Himwich",
+      "Michael D. Johnson",
+      "Alexandru Lupsasca",
+      "Andrew Strominger"
+    ],
+    "author_count": 4,
+    "title": "Universal polarimetric signatures of the black hole photon ring",
+    "journal": "Physical Review D",
+    "volume": "101",
+    "issue": "8",
+    "page": "084020",
+    "year": 2020
+  },
+  {
+    "key": "Palumbo20Beta2",
+    "doi": "10.3847/1538-4357/ab86ac",
+    "authors": [
+      "Daniel C. M. Palumbo",
+      "George N. Wong",
+      "Cora Prather"
+    ],
+    "author_count": 3,
+    "title": "Discriminating Accretion States via Rotational Symmetry in Simulated Polarimetric Images of M87",
+    "journal": "The Astrophysical Journal",
+    "volume": "894",
+    "issue": "2",
+    "page": "156",
+    "year": 2020
+  },
+  {
+    "key": "Psaltis20EHT",
+    "doi": "10.1103/physrevlett.125.141104",
+    "authors": [
+      "Dimitrios Psaltis",
+      "Lia Medeiros",
+      "Pierre Christian",
+      "Feryal \u00d6zel",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "David Ball"
+    ],
+    "author_count": 188,
+    "title": "Gravitational Test beyond the First Post-Newtonian Order with the Shadow of the M87 Black Hole",
+    "journal": "Physical Review Letters",
+    "volume": "125",
+    "issue": "14",
+    "page": "141104",
+    "year": 2020
+  },
+  {
+    "key": "EHT21M87VII",
+    "doi": "10.3847/2041-8213/abe71d",
+    "authors": [
+      "",
+      "Kazunori Akiyama",
+      "Juan Carlos Algaba",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Anne-Kathrin Baczko",
+      "David Ball"
+    ],
+    "author_count": 241,
+    "title": "First M87 Event Horizon Telescope Results. VII. Polarization of the Ring",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "910",
+    "issue": "1",
+    "page": "L12",
+    "year": 2021
+  },
+  {
+    "key": "EHT21M87VIII",
+    "doi": "10.3847/2041-8213/abe4de",
+    "authors": [
+      "",
+      "Kazunori Akiyama",
+      "Juan Carlos Algaba",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Anne-Kathrin Baczko",
+      "David Ball"
+    ],
+    "author_count": 242,
+    "title": "First M87 Event Horizon Telescope Results. VIII. Magnetic Field Structure near The Event Horizon",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "910",
+    "issue": "1",
+    "page": "L13",
+    "year": 2021
+  },
+  {
+    "key": "Chael21",
+    "doi": "10.3847/1538-4357/ac09ee",
+    "authors": [
+      "Andrew Chael",
+      "Michael D. Johnson",
+      "Alexandru Lupsasca"
+    ],
+    "author_count": 3,
+    "title": "Observing the Inner Shadow of a Black Hole: A Direct View of the Event Horizon",
+    "journal": "The Astrophysical Journal",
+    "volume": "918",
+    "issue": "1",
+    "page": "6",
+    "year": 2021
+  },
+  {
+    "key": "Ripperda22",
+    "doi": "10.3847/2041-8213/ac46a1",
+    "authors": [
+      "B. Ripperda",
+      "M. Liska",
+      "K. Chatterjee",
+      "G. Musoke",
+      "A. A. Philippov",
+      "S. B. Markoff",
+      "A. Tchekhovskoy",
+      "Z. Younsi"
+    ],
+    "author_count": 8,
+    "title": "Black Hole Flares: Ejection of Accreted Magnetic Flux through 3D Plasmoid-mediated Reconnection",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "924",
+    "issue": "2",
+    "page": "L32",
+    "year": 2022
+  },
+  {
+    "key": "EHT22SgrAI",
+    "doi": "10.3847/2041-8213/ac6674",
+    "authors": [
+      "Event Horizon Telescope Collaboration",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Juan Carlos Algaba",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Uwe Bach",
+      "Anne-Kathrin Baczko"
+    ],
+    "author_count": 389,
+    "title": "First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "930",
+    "issue": "2",
+    "page": "L12",
+    "year": 2022
+  },
+  {
+    "key": "EHT22SgrAV",
+    "doi": "10.3847/2041-8213/ac6672",
+    "authors": [
+      "Event Horizon Telescope Collaboration",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Juan Carlos Algaba",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Uwe Bach",
+      "Anne-Kathrin Baczko"
+    ],
+    "author_count": 275,
+    "title": "First Sagittarius A* Event Horizon Telescope Results. V. Testing Astrophysical Models of the Galactic Center Black Hole",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "930",
+    "issue": "2",
+    "page": "L16",
+    "year": 2022
+  },
+  {
+    "key": "EHT22SgrAVI",
+    "doi": "10.3847/2041-8213/ac6756",
+    "authors": [
+      "Event Horizon Telescope Collaboration",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Juan Carlos Algaba",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Uwe Bach",
+      "Anne-Kathrin Baczko"
+    ],
+    "author_count": 271,
+    "title": "First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "930",
+    "issue": "2",
+    "page": "L17",
+    "year": 2022
+  },
+  {
+    "key": "Broderick22",
+    "doi": "10.3847/1538-4357/ac7c1d",
+    "authors": [
+      "Avery E. Broderick",
+      "Dominic W. Pesce",
+      "Roman Gold",
+      "Paul Tiede",
+      "Hung-Yi Pu",
+      "Richard Anantua",
+      "Silke Britzen",
+      "Chiara Ceccobello",
+      "Koushik Chatterjee",
+      "Yongjun \u6c38\u519b Chen \u9648"
+    ],
+    "author_count": 51,
+    "title": "The Photon Ring in M87*",
+    "journal": "The Astrophysical Journal",
+    "volume": "935",
+    "issue": "1",
+    "page": "61",
+    "year": 2022
+  },
+  {
+    "key": "Lu23M87Ring",
+    "doi": "10.1038/s41586-023-05843-w",
+    "authors": [
+      "Ru-Sen Lu",
+      "Keiichi Asada",
+      "Thomas P. Krichbaum",
+      "Jongho Park",
+      "Fumie Tazaki",
+      "Hung-Yi Pu",
+      "Masanori Nakamura",
+      "Andrei Lobanov",
+      "Kazuhiro Hada",
+      "Kazunori Akiyama"
+    ],
+    "author_count": 121,
+    "title": "A ring-like accretion structure in M87 connecting its black hole and jet",
+    "journal": "Nature",
+    "volume": "616",
+    "issue": "7958",
+    "page": "686-690",
+    "year": 2023
+  },
+  {
+    "key": "EHT24SgrAVII",
+    "doi": "10.3847/2041-8213/ad2df0",
+    "authors": [
+      "The Event Horizon Telescope Collaboration",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Juan Carlos Algaba",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Uwe Bach",
+      "Anne-Kathrin Baczko"
+    ],
+    "author_count": 286,
+    "title": "First Sagittarius A* Event Horizon Telescope Results. VII. Polarization of the Ring",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "964",
+    "issue": "2",
+    "page": "L25",
+    "year": 2024
+  },
+  {
+    "key": "EHT24SgrAVIII",
+    "doi": "10.3847/2041-8213/ad2df1",
+    "authors": [
+      "The Event Horizon Telescope Collaboration",
+      "Kazunori Akiyama",
+      "Antxon Alberdi",
+      "Walter Alef",
+      "Juan Carlos Algaba",
+      "Richard Anantua",
+      "Keiichi Asada",
+      "Rebecca Azulay",
+      "Uwe Bach",
+      "Anne-Kathrin Baczko"
+    ],
+    "author_count": 287,
+    "title": "First Sagittarius A* Event Horizon Telescope Results. VIII. Physical Interpretation of the Polarized Ring",
+    "journal": "The Astrophysical Journal Letters",
+    "volume": "964",
+    "issue": "2",
+    "page": "L26",
+    "year": 2024
+  },
+  {
+    "key": "LeeWijersBrown00",
+    "doi": "10.1016/S0370-1573(99)00084-8",
+    "title": "The Blandford-Znajek process as a central engine for a gamma-ray burst",
+    "year": 2000
+  },
+  {
+    "key": "Tsupko17",
+    "doi": "10.1103/PhysRevD.95.104058",
+    "title": "Analytical calculation of black hole spin using deformation of the shadow",
+    "year": 2017
+  },
+  {
+    "key": "PerlickTsupko22",
+    "doi": "10.1016/j.physrep.2021.10.004",
+    "title": "Calculating black hole shadows: Review of analytical studies",
+    "year": 2022
+  }
+]

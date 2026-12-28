@@ -1,0 +1,696 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={Exact Spectral and Variational Bounds for Kerr Black-Hole Magnetospheres, Blandford-Znajek Energy Extraction, Wald Charge, and Photon-Ring Polarimetry},
+  pdfauthor={Yitzchak Shmalo}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\BZ}{\mathrm{BZ}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\irr}{\mathrm{irr}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\sh}{\mathrm{sh}}
+\newcommand{\cen}{\mathrm{cen}}
+\newcommand{\ph}{\mathrm{ph}}
+\newcommand{\hem}{\mathrm{hem}}
+\newcommand{\jet}{\mathrm{jet}}
+\newcommand{\Edd}{\mathrm{Edd}}
+
+\title{Exact Spectral and Variational Bounds for Kerr Black-Hole Magnetospheres, Blandford--Znajek Energy Extraction, Wald Charge, and Photon-Ring Polarimetry}
+
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Rotating Kerr black holes convert gravitational spin energy into relativistic jets via force-free magnetospheres while imprinting universal strong-field lensing signatures on horizon-scale images. Building on classical Kerr electrodynamics and null-geodesic theory, we establish five unified analytical theorems spanning horizon flux, Blandford--Znajek spin-down, shadow geometry, and photon-ring polarimetry. First, horizon Killing contractions prove Meissner flux expulsion at zero charge and spin-independent restoration at Wald's equilibrium charge $Q_W = 2B_0 J$. Second, we prove the second-law entropy--power Pareto front, the identity $M\Omega_H = \frac{1}{2}\tan(\frac{1}{2}\arcsin\chi)$, and an exact closed-form constant-$w_F$ Blandford--Znajek spin-down integral yielding $1 - e^{1/4}/\sqrt{2} \approx 9.2057\%$ at $w_F = 1/2$. Third, an elementary factorization gives a self-contained proof of the spin-invariant edge-on shadow height $H_{\sh} \equiv 6\sqrt{3}\,M$ (attained at $r = 3M$) alongside width contraction to $9M$. Fourth and fifth, we prove photon-ring Lyapunov bounds alongside the large-$n$ Walker--Penrose $\beta_2$ conjugation remark, and leading-order CGS jet-power and inclination-specific shadow envelopes confronting EHT M87* and Sgr~A*.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The Kerr spacetime \cite{Kerr63} (extended to charged Kerr--Newman geometries in \cite{Newman65}) possesses complete geodesic integrability via the Carter constant \cite{Carter68} and a conformal Killing--Yano tensor that generates the conserved Walker--Penrose constant along null rays \cite{WalkerPenrose70}. Thermodynamically, Hawking's area theorem \cite{Hawking71Area} and the Christodoulou--Ruffini mass formula \cite{Christodoulou70,ChristodoulouRuffini71} bound the rotational energy extractable from a spinning black hole at $29.29\%$ of its initial mass (rising to $50\%$ for extremal electric charge), realizable mechanically through the Penrose process \cite{PenroseFloyd71,BardeenPressTeukolsky72} and electromagnetically through the Blandford--Znajek (BZ) mechanism \cite{BlandfordZnajek77} (alongside disk-driven Blandford--Payne winds \cite{BlandfordPayne82} and perturbation theory \cite{Teukolsky73,Chandrasekhar83}).
+
+In an asymptotically uniform aligned magnetic field $B_0$, Wald's exact vacuum test-field solution \cite{Wald74} reveals that frame dragging induces a horizon electric potential difference driving selective charge accretion up to the Wald equilibrium charge $Q_W = 2B_0 J$. At zero charge, rapid spin expels vacuum magnetic flux from the event horizon---the black-hole Meissner effect \cite{KingLasotaKundt75,BicakJanis85,Penna14Meissner}---whereas conductive force-free plasmas and magnetically arrested disks (MADs) restore and thread strong horizon flux \cite{NarayanYi94,BlandfordBegelman99,NarayanIgumenshchevAbramowicz03,KomissarovMcKinney07}. Force-free electrodynamics and general relativistic magnetohydrodynamic (GRMHD) simulations establish that relativistic jets extract rotational power efficiently at field-line angular velocity $\Omega_F \approx \frac{1}{2}\Omega_H$, with constant-loading spin-down extracting $\approx 9\%$ of the initial mass \cite{LeeWijersBrown00} and luminosity scaling quadratically with magnetic flux and horizon frequency with high-spin relativistic amplification \cite{MacdonaldThorne82,Komissarov01,Komissarov04,McKinneyGammie04} (and see \cite{Tchekhovskoy10,Tchekhovskoy11MAD,McKinneyTchekhovskoyBlandford12,NathanailContopoulos14}, together with spacetime force-free analyses \cite{GrallaJacobson14,GrallaLupsascaPhilipp16} and plasmoid reconnection studies \cite{Ripperda22}).
+
+Simultaneously, the Event Horizon Telescope (EHT) has resolved horizon-scale emission \cite{EHT19M87I,EHT19M87V,EHT19M87VI} and linear polarization \cite{EHT21M87VII,EHT21M87VIII} around M87* (complemented by 43--86~GHz VLBI jet-base imaging \cite{Walker18M87Jet,Lu23M87Ring}) as well as total intensity \cite{EHT22SgrAI,EHT22SgrAV,EHT22SgrAVI} and polarization \cite{EHT24SgrAVII,EHT24SgrAVIII} around Sagittarius~A* (anchored by stellar-orbit mass-to-distance priors \cite{GRAVITY18,Do19SgrA}), realizing theoretical shadow predictions \cite{FalckeMeliaAgol00,JohannsenPsaltis10,Tsupko17,PerlickTsupko22} (and see \cite{Psaltis20EHT,Chael21}). Embedded within the direct emission sits a sharp universal sequence of exponentially demagnified photon subrings generated by unstable spherical photon orbits \cite{Teo03,Cardoso09Lyapunov,GrallaHolzWald19,Johnson20PhotonRing} (analyzed in detail in \cite{GrallaLupsasca20,GrallaLupsascaMarrone20,Broderick22}), carrying an exact polarimetric signature governed by Walker--Penrose transport and azimuthal Fourier mode $\beta_2$ \cite{Himwich20Polarization,Palumbo20Beta2}.
+
+Building on these foundations---where Wald's solution \cite{Wald74}, Bi\v{c}\'ak--Jani\v{s} Meissner flux formulas \cite{BicakJanis85}, the Christodoulou--Ruffini ceiling \cite{Christodoulou70,ChristodoulouRuffini71}, Blandford--Znajek impedance matching, the $\approx 9\%$ constant-$w_F = 1/2$ spin-down efficiency, and high-spin scalings \cite{BlandfordZnajek77,LeeWijersBrown00,Tchekhovskoy10}, Kerr spherical photon orbits and the spin-invariant edge-on shadow height $6\sqrt{3}\,M$ \cite{BardeenPressTeukolsky72,Teo03,Tsupko17,PerlickTsupko22}, and photon-ring Lyapunov and polarimetric signatures \cite{Cardoso09Lyapunov,Johnson20PhotonRing,Himwich20Polarization} are established---we present five self-contained analytical theorems making explicit the exact closed-form integrals, elementary algebraic factorizations, variational bounds, and cross-regime bridges established here:
+\begin{enumerate}
+\item From exact horizon Killing contractions $\chi_H \cdot \xi \equiv 0$ and $\chi_H \cdot \psi \equiv 0$, we prove the linear Meissner--Wald flux interpolation $\Phi_B(\chi, Q) = 4\pi B_0 M^2[\kappa + (1-\kappa)Q/Q_W]$ showing exact flux expulsion at $Q = 0$ and exact spin-independent restoration $\Phi_B \equiv 4\pi B_0 M^2$ at $Q = Q_W$, alongside the Kerr--Newman extractable-energy envelope (\Cref{thm:wald_meissner}).
+\item We prove the exact second-law entropy--power identity $T_H\dot{S}_H/P_{\BZ} = (1-w_F)/w_F$ and Pareto front $P_{\BZ}/P_{\BZ}^{\max} = 4\eta_{\rev}(1-\eta_{\rev})$, the trigonometric frequency law $M\Omega_H = \frac{1}{2}\tan(\frac{1}{2}\arcsin\chi)$ ($4\times$ extremal amplification), and an explicit closed-form elementary integral of constant-$w_F$ Blandford--Znajek spin-down for arbitrary $w_F \in (0, 1)$, recovering the $\approx 9\%$ constant-loading extraction of Lee, Wijers, and Brown \cite{LeeWijersBrown00} as the exact elementary ceiling $f_{\BZ}^{\max}|_{w_F=1/2} = 1 - e^{1/4}/\sqrt{2} \approx 9.2057\%$ (\Cref{thm:bz_spindown}).
+\item From the exact trigonometric equatorial and polar spherical photon-orbit roots, we give an elementary algebraic factorization of $\eta'(r)$ providing a self-contained proof of Tsupko's theorem \cite{Tsupko17,PerlickTsupko22} that the edge-on Kerr shadow vertical height is strictly spin-invariant at $H_{\sh}(\chi) \equiv 6\sqrt{3}\,M$ (attained universally at Boyer--Lindquist radius $r = 3M$ for every $\chi \in [0, 1]$), alongside horizontal width contraction to $9M$ (extremal NHEK edge $\alpha = -2M$, $|\beta| \le \sqrt{3}\,M$) and centroid shift $0 \to 2.5M$ (\Cref{thm:kerr_shadow}).
+\item Proving the exact equatorial identity $\xi^2 - a^2 \equiv 3r_{\ph}^2$ and $\frac{1}{2}R''(r_{\ph}) \equiv 3r_{\ph}^2$, we establish universal equatorial polar Lyapunov exponents $\gamma_\theta^\pm \equiv \pi$, derive the exact polar-orbit elliptic-integral exponent with closed extremal algebraic value $\gamma_\theta(\chi=1) = \frac{\sqrt{8+4\sqrt{2}}}{1+\sqrt{2}}K(\frac{3-2\sqrt{2}}{4}) \approx 2.430896$ (demagnification rising from $0.0432$ to $0.0880$), compute exact spin-dependent azimuthal exponents $\gamma_\phi^\pm(\chi)$ (\Cref{thm:lyapunov_polar}), and discuss the large-$n$ Walker--Penrose $\beta_2$ phase-conjugation signature for equatorial-symmetric magnetic fields \cite{Himwich20Polarization}.
+\item We derive the leading-order ($O(\Omega_H^2)$) split-monopole Gaussian CGS jet-power law $P_{\BZ}^{(2)}(1/2) = \frac{2}{3}c r_g^2 B_0^2(M\Omega_H)^2$ (alongside the numerical high-spin force-free fit $f(\Omega_H)$ of \cite{Tchekhovskoy10}), together with the face-on ($\theta_o = 0$) and edge-on ($\theta_o = \pi/2$) angular shadow envelopes and horizon Wald EMF $\Delta\Phi_H = \chi r_g c B_0$ (\Cref{thm:cgs_bridge}), confronting EHT M87* (at its $\theta_o \approx 17^\circ$ viewing angle) and Sgr~A* (\Cref{prop:eht_confrontation}).
+\end{enumerate}
+
+The five theorems are proved in \Cref{sec:wald,sec:bz,sec:shadow,sec:lyapunov,sec:eht}, followed by $110$-digit \texttt{python-flint} ARB interval verifications, DOP853 spin-down and null-geodesic ray-tracing ODE checks, and elliptic/surface quadrature across twelve vector figures (\Cref{sec:numerics}), and four open problems (\Cref{sec:open}).
+
+\subsection{Kerr--Newman geometry and conventions}\label{sec:setup}
+
+In geometric units $G = c = 1$ (restored explicitly in \Cref{sec:eht}), the Kerr--Newman metric of mass \leavevmode\phantomsection\label{nt:Mbh}$M > 0$, spin parameter \leavevmode\phantomsection\label{nt:aspin}$a := J/M \in [0, M]$ (angular momentum \leavevmode\phantomsection\label{nt:Jang}$J$, dimensionless spin \leavevmode\phantomsection\label{nt:chispin}$\chi := a/M \in [0,1]$), and electric charge \leavevmode\phantomsection\label{nt:Qchg}$Q$ (dimensionless charge \leavevmode\phantomsection\label{nt:qe}$q_e := Q/M$ with $\chi^2 + q_e^2 \le 1$) reads in Boyer--Lindquist coordinates $(t, r, \theta, \phi)$ \cite{Kerr63,Newman65,Chandrasekhar83}
+\begin{equation}\label{eq:kn_metric}
+ds^2 = -\left(1 - \frac{2Mr - Q^2}{\Sigma}\right)dt^2 - \frac{2a(2Mr - Q^2)\sin^2\theta}{\Sigma}\,dt\,d\phi + \frac{\Sigma}{\Delta}\,dr^2 + \Sigma\,d\theta^2 + \frac{\mathcal{A}\sin^2\theta}{\Sigma}\,d\phi^2,
+\end{equation}
+where \leavevmode\phantomsection\label{nt:Sigma}$\Sigma := r^2 + a^2\cos^2\theta$, \leavevmode\phantomsection\label{nt:Delta}$\Delta := r^2 - 2Mr + a^2 + Q^2$, and \leavevmode\phantomsection\label{nt:Acal}$\mathcal{A} := (r^2 + a^2)^2 - a^2\Delta\sin^2\theta$. For Kerr ($Q = 0$), the outer event horizon lies at \leavevmode\phantomsection\label{nt:rplus}$r_+ := M(1 + \kappa)$ where \leavevmode\phantomsection\label{nt:kappa}$\kappa := \sqrt{1 - \chi^2} \in [0, 1]$, with horizon angular velocity \leavevmode\phantomsection\label{nt:OmegaH}$\Omega_H := \frac{a}{2Mr_+}$, surface gravity \leavevmode\phantomsection\label{nt:kapH}$\kappa_H := \frac{r_+ - M}{2Mr_+}$, Hawking temperature \leavevmode\phantomsection\label{nt:TH}$T_H := \frac{\kappa_H}{2\pi}$, horizon area \leavevmode\phantomsection\label{nt:AH}$A_H := 8\pi Mr_+$, Bekenstein--Hawking entropy \leavevmode\phantomsection\label{nt:SH}$S_H := \frac{A_H}{4} = 2\pi M r_+$, and Killing vectors \leavevmode\phantomsection\label{nt:xivec}$\xi := \partial_t$, \leavevmode\phantomsection\label{nt:psivec}$\psi := \partial_\phi$, and horizon null generator \leavevmode\phantomsection\label{nt:chiH}$\chi_H := \xi + \Omega_H \psi$.
+
+\section{Wald Charge, Meissner Flux Expulsion, and Extractable Energy}\label{sec:wald}
+
+Because the Kerr metric is Ricci-flat, any Killing vector $K^\mu$ satisfies Maxwell's vacuum equations $\nabla_\nu F^{\mu\nu} = 0$ via $F_{\mu\nu} = 2\nabla_{[\mu} K_{\nu]}$ \cite{Wald74}. Superposing the two Killing fields produces the exact Wald test electromagnetic four-potential for a Kerr black hole of charge $Q$ immersed in an asymptotically uniform aligned magnetic field \leavevmode\phantomsection\label{nt:B0}$B_0 > 0$:
+\begin{equation}\label{eq:wald_pot}
+A_\mu = \frac{B_0}{2}\left(\psi_\mu + 2a\,\xi_\mu\right) - \frac{Q}{2M}\,\xi_\mu.
+\end{equation}
+The magnetic flux threading the upper hemisphere ($\theta \in [0, \pi/2]$) of the event horizon $r = r_+$ is \leavevmode\phantomsection\label{nt:PhiB}$\Phi_B(\chi, Q) := \int_0^{2\pi} d\phi \int_0^{\pi/2} F_{\theta\phi}(r_+, \theta)\,d\theta = 2\pi\bigl[A_\phi(r_+, \pi/2) - A_\phi(r_+, 0)\bigr]$ \cite{KingLasotaKundt75,BicakJanis85}. Define the irreducible mass \leavevmode\phantomsection\label{nt:Mirr}$M_{\irr} := \sqrt{A_H / (16\pi)}$ and extractable energy fraction \leavevmode\phantomsection\label{nt:fext}$f_{\ext}(\chi, q_e) := 1 - M_{\irr}/M$.
+
+\begin{theorem}[Horizon Killing contractions, Meissner--Wald flux law, and Christodoulou ceiling]\label{thm:wald_meissner}
+For the Kerr spacetime with Wald potential~\eqref{eq:wald_pot}:
+\begin{enumerate}
+\item \emph{(Exact horizon Killing nullity and Wald equilibrium charge)} On the event horizon $r = r_+$ at every polar angle $\theta \in [0, \pi]$, the horizon generator $\chi_H = \xi + \Omega_H \psi$ satisfies the exact contractions
+\begin{equation}\label{eq:horizon_killing}
+\chi_H^\mu \xi_\mu\big|_{r_+} \equiv 0, \qquad
+\chi_H^\mu \psi_\mu\big|_{r_+} \equiv 0, \qquad
+\chi_H^\mu \chi_{H\mu}\big|_{r_+} \equiv 0.
+\end{equation}
+Consequently, the horizon electrostatic potential difference \leavevmode\phantomsection\label{nt:DPhiW}$\Delta\Phi_W := -(A_\mu \chi_H^\mu)|_{r_+} + (A_\mu \xi^\mu)|_\infty = \frac{Q - 2B_0 J}{2M}$ vanishes identically at the Wald equilibrium charge \leavevmode\phantomsection\label{nt:QW}$Q_W := 2B_0 J = 2B_0 M^2\chi$ \cite{Wald74}.
+\item \emph{(Exact Bi\v{c}\'ak--Jani\v{s} Meissner expulsion and Wald flux restoration)} Evaluating~\eqref{eq:wald_pot} at the horizon yields the exact linear interpolation law \cite{KingLasotaKundt75,BicakJanis85}
+\begin{equation}\label{eq:meissner_wald}
+\Phi_B(\chi, Q) = 4\pi B_0 M^2\left[\kappa + (1 - \kappa)\frac{Q}{Q_W}\right] = 4\pi B_0 M^2\left(1 - \frac{a^2}{M r_+}\right) + \frac{2\pi a Q}{r_+},
+\end{equation}
+where $\kappa = \sqrt{1 - \chi^2}$. Thus an uncharged extremal Kerr black hole ($Q = 0$, $\chi \to 1$) expels magnetic flux completely ($\Phi_B(1, 0) = 0$, the Meissner effect), whereas selective accretion to Wald equilibrium $Q = Q_W$ restores the horizon flux identically to the spin-independent Schwarzschild value $\Phi_B(\chi, Q_W) \equiv 4\pi B_0 M^2$ for every $\chi \in [0, 1]$.
+\item \emph{(Christodoulou--Ruffini extractable energy envelope)} For any subextremal Kerr--Newman black hole ($\chi^2 + q_e^2 \le 1$) \cite{Christodoulou70,ChristodoulouRuffini71},
+\begin{equation}\label{eq:cr_envelope}
+\frac{M_{\irr}}{M} = \frac{1}{2}\sqrt{\bigl(1 + \sqrt{1 - \chi^2 - q_e^2}\bigr)^2 + \chi^2}, \quad
+f_{\ext}(\chi, 0) \le 1 - \frac{1}{\sqrt{2}} \approx 0.2929, \quad
+f_{\ext}(0, q_e) \le \frac{1}{2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~At $r = r_+$, $\Delta(r_+) = r_+^2 - 2Mr_+ + a^2 = 0$, so $2Mr_+ = r_+^2 + a^2$, $\Omega_H = \frac{a}{r_+^2 + a^2}$, and $\mathcal{A}(r_+, \theta) = (r_+^2 + a^2)^2$. Using~\eqref{eq:kn_metric} with $Q = 0$ gives
+\begin{align*}
+g_{tt} + \Omega_H g_{t\phi} &= -\left(1 - \frac{2Mr_+}{\Sigma_+}\right) - \frac{a}{r_+^2+a^2}\frac{2Ma r_+\sin^2\theta}{\Sigma_+} \\
+&= \frac{-(r_+^2+a^2\cos^2\theta) + (r_+^2+a^2) - a^2\sin^2\theta}{\Sigma_+} = 0,
+\end{align*}
+where \leavevmode\phantomsection\label{nt:Sigplus}$\Sigma_+ := r_+^2 + a^2\cos^2\theta$. Similarly,
+\[
+g_{t\phi} + \Omega_H g_{\phi\phi} = \frac{\sin^2\theta}{\Sigma_+}\left[-2Mar_+ + \frac{a}{r_+^2+a^2}(r_+^2+a^2)^2\right] = \frac{a\sin^2\theta}{\Sigma_+}\bigl[-(r_+^2+a^2) + (r_+^2+a^2)\bigr] = 0.
+\]
+Hence $\chi_H \cdot \xi = 0$, $\chi_H \cdot \psi = 0$, and $\chi_H \cdot \chi_H = \chi_H \cdot \xi + \Omega_H \chi_H \cdot \psi = 0$ identically for all $\theta$. Evaluating~\eqref{eq:wald_pot} at the horizon gives $A_\mu \chi_H^\mu|_{r_+} = 0$, whereas as $r \to \infty$ the asymptotic gauge potential approaches $A_\mu \xi^\mu|_\infty = -(a B_0 - \frac{Q}{2M}) = \frac{Q - 2B_0 J}{2M}$ (since $\xi\cdot\xi \to -1$ and $\psi\cdot\xi \to 0$). Thus $\Delta\Phi_W = 0 \iff Q = Q_W = 2B_0 J$.
+
+(2)~At $\theta = 0$, $\sin\theta = 0$ so $A_\phi(r_+, 0) = 0$. At the equator $\theta = \pi/2$, $\Sigma_+ = r_+^2$, $g_{t\phi}(r_+, \pi/2) = -2Ma/r_+$, and $g_{\phi\phi}(r_+, \pi/2) = (r_+^2 + a^2)^2/r_+^2 = 4M^2$. Substituting into~\eqref{eq:wald_pot} gives
+\[
+A_\phi(r_+, \pi/2) = \frac{B_0}{2}\left(4M^2 - \frac{4Ma^2}{r_+}\right) + \frac{Q}{2M}\frac{2Ma}{r_+} = 2B_0 M^2\left(1 - \frac{a^2}{Mr_+}\right) + \frac{aQ}{r_+}.
+\]
+Using $a^2 = M^2(1 - \kappa^2) = M^2(1-\kappa)(1+\kappa)$ and $Mr_+ = M^2(1+\kappa)$ simplifies $1 - \frac{a^2}{Mr_+} = 1 - (1-\kappa) = \kappa$ and $\frac{aQ}{r_+} = \frac{a Q_W}{r_+}\frac{Q}{Q_W} = \frac{2B_0 M a^2}{r_+}\frac{Q}{Q_W} = 2B_0 M^2(1-\kappa)\frac{Q}{Q_W}$. Multiplying by $2\pi$ yields~\eqref{eq:meissner_wald}. Setting $Q = 0$ gives $4\pi B_0 M^2\kappa \to 0$ as $\chi \to 1$; setting $Q = Q_W$ gives $4\pi B_0 M^2[\kappa + (1-\kappa)] = 4\pi B_0 M^2$.
+
+(3)~The Kerr--Newman horizon area is $A_H = 4\pi(r_+^2 + a^2)$ with $r_+ = M(1 + \sqrt{1-\chi^2-q_e^2})$, immediately giving $M_{\irr}/M = \sqrt{A_H/(16\pi M^2)} = \frac{1}{2}\sqrt{(1+\sqrt{1-\chi^2-q_e^2})^2 + \chi^2}$. Minimizing $M_{\irr}/M$ along $q_e = 0$ at $\chi = 1$ gives $1/\sqrt{2}$ ($f_{\ext} = 1 - 1/\sqrt{2}$); along $\chi = 0$ at $q_e = 1$ gives $1/2$ ($f_{\ext} = 1/2$).
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_wald_meissner_extractable_energy.pdf}
+\caption{Meissner flux expulsion, Wald flux restoration, and Kerr--Newman extractable energy (\Cref{thm:wald_meissner}). (a)~Normalized horizon magnetic flux $\Phi_B/(4\pi B_0 M^2)$ across Kerr spin $\chi$ for $Q/Q_W \in \{0, 0.3, 0.7, 1.0\}$. (b)~Exact Christodoulou--Ruffini extractable energy contours $f_{\ext}(\chi, q_e)$ inside the subextremal disk $\chi^2 + q_e^2 \le 1$.}
+\label{fig:wald_meissner}
+\end{figure}
+
+\section{Blandford--Znajek Pareto Front and Exact Spin-Down Ceiling}\label{sec:bz}
+
+In a stationary axisymmetric force-free Kerr magnetosphere with magnetic field-line angular velocity \leavevmode\phantomsection\label{nt:OmegaF}$\Omega_F \in (0, \Omega_H)$ and dimensionless loading ratio \leavevmode\phantomsection\label{nt:wF}$w_F := \Omega_F/\Omega_H \in (0, 1)$, electromagnetic energy and angular momentum are extracted at rates $P_{\BZ} = -\dot{M}$ and \leavevmode\phantomsection\label{nt:TBZ}$T_{\BZ} = -\dot{J}$ obeying the exact ratio $P_{\BZ} = \Omega_F T_{\BZ}$ \cite{BlandfordZnajek77,MacdonaldThorne82,Komissarov04}. Define the instantaneous reversible efficiency \leavevmode\phantomsection\label{nt:etarev}$\eta_{\rev} := P_{\BZ}/(\Omega_H T_{\BZ})$, the split-monopole BZ geometric constant \leavevmode\phantomsection\label{nt:kapBZ}$\kappa_{\BZ} := \frac{1}{6\pi}$, and the net extracted jet-mass fraction $f_{\BZ}(\chi_i; w_F) := 1 - M_f/M_i$ over full spin-down from initial mass \leavevmode\phantomsection\label{nt:MiMf}$M_i$ and spin \leavevmode\phantomsection\label{nt:chii}$\chi_i \in (0, 1]$ to final mass $M_f$ at $\chi_f = 0$ at constant $w_F$.
+
+\begin{theorem}[BZ impedance Pareto front, trigonometric $\Omega_H$, and exact spin-down ceiling]\label{thm:bz_spindown}
+For stationary axisymmetric Blandford--Znajek extraction on a Kerr background:
+\begin{enumerate}
+\item \emph{(Second-law entropy--power identity and Pareto front)} By the first law of black-hole mechanics $dM = T_H dS_H + \Omega_H dJ$ with $dM = \Omega_F dJ$ ($dJ < 0$), the horizon entropy production rate $T_H\dot{S}_H$ and extracted power $P_{\BZ} \propto w_F(1-w_F)$ satisfy the exact identities
+\begin{equation}\label{eq:bz_pareto}
+\frac{T_H \dot{S}_H}{P_{\BZ}} = \frac{1 - w_F}{w_F}, \qquad
+\eta_{\rev} = w_F, \qquad
+\frac{P_{\BZ}}{P_{\BZ}^{\max}} = 4\eta_{\rev}(1 - \eta_{\rev}).
+\end{equation}
+Maximum power is attained uniquely at impedance matching $w_F = 1/2$, where exactly half of the rotational energy extracted from the black hole escapes as Poynting jet luminosity and half is dissipated irreversibly as horizon heating ($T_H\dot{S}_H = P_{\BZ}$).
+\item \emph{(Exact trigonometric horizon frequency and $4\times$ extremal amplification)} For every $\chi \in [0, 1]$, the dimensionless horizon angular velocity obeys
+\begin{equation}\label{eq:omegaH_trig}
+M\Omega_H(\chi) = \frac{\chi}{2(1 + \sqrt{1 - \chi^2})} = \frac{1}{2}\tan\!\left(\frac{1}{2}\arcsin\chi\right), \qquad
+4M^2\Omega_H^2 = \frac{1 - \kappa}{1 + \kappa},
+\end{equation}
+whose ratio to the slow-spin quadratic approximation $(\chi/4)^2$ rises strictly monotonically from $1$ at $\chi = 0$ to exactly $4$ at $\chi = 1$ (explaining the steep relativistic amplification of high-spin BZ jets \cite{Tchekhovskoy10}).
+\item \emph{(Closed-form constant-$w_F$ Blandford--Znajek spin-down ceiling)} Integrating $dM = w_F\Omega_H\,dJ$ with $J = M^2\chi$ from initial spin $\chi_i \in (0, 1]$ (\leavevmode\phantomsection\label{nt:kapi}$\kappa_i := \sqrt{1 - \chi_i^2}$) to $\chi_f = 0$ at fixed $w_F \in (0, 1)$ (extending the $w_F = 1/2$ spin-down analysis of Lee, Wijers, and Brown \cite{LeeWijersBrown00}) yields the exact closed-form final mass ratio:
+\begin{equation}\label{eq:bz_spindown_exact}
+\frac{M_f}{M_i} = \begin{cases}
+\displaystyle \left(\frac{1 + \kappa_i}{2}\right)^{\!\frac{w_F}{2(2w_F - 1)}}\bigl(1 - w_F + w_F\kappa_i\bigr)^{\!-\frac{1 - w_F}{2(2w_F - 1)}}, & w_F \neq \frac{1}{2}, \\[12pt]
+\displaystyle \left(\frac{1 + \kappa_i}{2}\right)^{\!1/2}\exp\!\left(\frac{1 - \kappa_i}{4(1 + \kappa_i)}\right), & w_F = \frac{1}{2}.
+\end{cases}
+\end{equation}
+As $w_F \to 1^-$, $f_{\BZ}(\chi_i; w_F)$ converges monotonically to the reversible Christodoulou ceiling $1 - \sqrt{(1+\kappa_i)/2}$ ($29.2893\%$ at $\chi_i = 1$). At impedance matching $w_F = 1/2$, full spin-down of an extremal Kerr black hole ($\chi_i = 1$, $\kappa_i = 0$) extracts the exact elementary ceiling
+\begin{equation}\label{eq:bz_half_ceiling}
+f_{\BZ}^{\max}\big|_{w_F = 1/2} = 1 - \frac{e^{1/4}}{\sqrt{2}} \approx 0.09205692 \quad (9.2057\%),
+\end{equation}
+demonstrating that impedance-matched dissipation loses $68.57\%$ of the Christodoulou rotational budget to irreducible horizon area growth.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Substituting $dM = w_F \Omega_H dJ$ into $T_H dS_H = dM - \Omega_H dJ = -(1 - w_F)\Omega_H dJ$ and dividing by $-dM = -w_F\Omega_H dJ > 0$ yields $T_H\dot{S}_H / P_{\BZ} = (1-w_F)/w_F$ and $\eta_{\rev} = (-dM)/(-\Omega_H dJ) = w_F$. Because the split-monopole Poynting flux scales as $\Omega_F(\Omega_H - \Omega_F) = w_F(1-w_F)\Omega_H^2$, normalizing by its maximum $\frac{1}{4}\Omega_H^2$ at $w_F = 1/2$ yields~\eqref{eq:bz_pareto}.
+
+(2)~Set $\chi = \sin\vartheta$ with $\vartheta = \arcsin\chi \in [0, \pi/2]$ so $\kappa = \cos\vartheta$. Then $\frac{\chi}{2(1+\kappa)} = \frac{\sin\vartheta}{2(1+\cos\vartheta)} = \frac{1}{2}\tan(\vartheta/2)$, and $4M^2\Omega_H^2 = \frac{\sin^2\vartheta}{(1+\cos\vartheta)^2} = \frac{1-\cos\vartheta}{1+\cos\vartheta} = \frac{1-\kappa}{1+\kappa}$, proving~\eqref{eq:omegaH_trig}. Dividing $(M\Omega_H)^2$ by $(\chi/4)^2$ gives $\frac{4}{(1+\kappa)^2}$, which increases strictly on $[0, 1]$ from $1$ to $4$.
+
+(3)~Differentiating $J = M^2\chi$ gives $dJ = 2M\chi\,dM + M^2\,d\chi$. Substituting into $dM = w_F\Omega_H dJ = \frac{w_F\chi}{2M(1+\kappa)}(2M\chi\,dM + M^2\,d\chi)$ and solving for $d\ln M/d\chi$ using $\chi^2 = 1 - \kappa^2 = (1-\kappa)(1+\kappa)$ yields
+\[
+\left[1 - \frac{w_F(1-\kappa)}{1}\right]\frac{d\ln M}{d\chi} = \frac{w_F\chi}{2(1+\kappa)}
+\quad\Longrightarrow\quad
+\frac{d\ln M}{d\chi} = \frac{w_F\chi}{2(1+\kappa)(1 - w_F + w_F\kappa)}.
+\]
+Changing variable to $\kappa = \sqrt{1 - \chi^2}$ ($\chi\,d\chi = -\kappa\,d\kappa$, with $\kappa$ running from $\kappa_i$ to $1$) gives
+\[
+\ln\frac{M_f}{M_i} = -\int_{\kappa_i}^{1}\frac{w_F\kappa\,d\kappa}{2(1+\kappa)(1 - w_F + w_F\kappa)}.
+\]
+For $w_F \neq 1/2$, partial fractions give $\frac{w_F\kappa}{(1+\kappa)(1-w_F+w_F\kappa)} = \frac{1}{2w_F - 1}\bigl[\frac{w_F}{1+\kappa} - \frac{w_F(1-w_F)}{1-w_F+w_F\kappa}\bigr]$; integrating over $[\kappa_i, 1]$ gives
+\[
+\ln\frac{M_f}{M_i} = \frac{1}{2(2w_F-1)}\left[w_F\ln\frac{1+\kappa_i}{2} - (1-w_F)\ln(1 - w_F + w_F\kappa_i)\right],
+\]
+exponentiating to the first branch of~\eqref{eq:bz_spindown_exact}. At $w_F = 1/2$, $1 - w_F + w_F\kappa = \frac{1+\kappa}{2}$, so the integrand simplifies to $-\frac{1}{2}\int_{\kappa_i}^1 \frac{\kappa\,d\kappa}{(1+\kappa)^2} = -\frac{1}{2}\int_{\kappa_i}^1 \bigl[\frac{1}{1+\kappa} - \frac{1}{(1+\kappa)^2}\bigr]\,d\kappa$, which integrates in closed form to
+\[
+\ln\frac{M_f}{M_i} = -\frac{1}{2}\left[\ln\frac{2}{1+\kappa_i} + \frac{1}{2} - \frac{1}{1+\kappa_i}\right] = \frac{1}{2}\ln\frac{1+\kappa_i}{2} + \frac{1 - \kappa_i}{4(1+\kappa_i)}.
+\]
+Exponentiating yields the second branch of~\eqref{eq:bz_spindown_exact} (matching the $w_F \to 1/2$ L'H\^opital limit of the general branch), and setting $\kappa_i = 0$ gives $M_f/M_i = e^{1/4}/\sqrt{2}$, establishing~\eqref{eq:bz_half_ceiling}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_bz_impedance_entropy_pareto.pdf}
+\caption{Blandford--Znajek impedance matching and second-law dissipation (\Cref{thm:bz_spindown}). (a)~Normalized power $P_{\BZ}/P_{\BZ}^{\max} = 4w_F(1-w_F)$ and reversible efficiency $\eta_{\rev} = w_F$ marking impedance matching ($w_F = 1/2$). (b)~Exact horizon entropy-production ratio $T_H\dot{S}_H/P_{\BZ} = (1-w_F)/w_F$.}
+\label{fig:bz_pareto}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_bz_spindown_closed_ceiling.pdf}
+\caption{Exact closed-form Blandford--Znajek spin-down mass extraction (\Cref{thm:bz_spindown}). (a)~Extracted jet mass fraction $1 - M_f/M_i$ across initial spin $\chi_i$ for $w_F \in \{0.25, 0.50, 0.75, 1\}$ overlaid with direct DOP853 ODE integrations at $w_F = 0.5$ (max relative error $3.61\times 10^{-15}$). (b)~Extremal extraction ceiling ($\chi_i = 1$) versus $w_F$ marking $1 - e^{1/4}/\sqrt{2} = 9.21\%$ and Christodoulou's $29.29\%$ ceiling.}
+\label{fig:bz_spindown}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_horizon_freq_bz_enhancement.pdf}
+\caption{Relativistic high-spin amplification of horizon angular velocity (\Cref{thm:bz_spindown}). (a)~Exact $4M^2\Omega_H^2 = (1-\kappa)/(1+\kappa)$ versus leading slow-spin quadratic $\chi^2/4$. (b)~Ratio $(M\Omega_H)^2/(\chi/4)^2 \to 4$ alongside the high-spin correction factor $f(\Omega_H)$ of \cite{Tchekhovskoy10}.}
+\label{fig:omegaH}
+\end{figure}
+
+\section{Spherical Photon Orbits and Spin-Invariant Shadow Height}\label{sec:shadow}
+
+Null geodesics in Kerr spacetime are characterized by energy-normalized impact parameters \leavevmode\phantomsection\label{nt:xiimp}$\xi := L_z/E$ and Carter constant \leavevmode\phantomsection\label{nt:etacart}$\eta := \mathcal{Q}/E^2$, with radial potential \cite{Carter68,BardeenPressTeukolsky72,Teo03}
+\begin{equation}\label{eq:R_pot}
+R(r) := \bigl[(r^2 + a^2) - a\xi\bigr]^2 - \Delta\bigl[\eta + (\xi - a)^2\bigr].
+\end{equation}
+Unstable spherical photon orbits ($R(r) = R'(r) = 0$) span $r \in [r_{\ph}^+, r_{\ph}^-]$ and trace the Bardeen critical curve in the sky plane $(\alpha, \beta)$ of an observer at inclination \leavevmode\phantomsection\label{nt:thetao}$\theta_o \in (0, \pi/2]$ \cite{BardeenPressTeukolsky72,GrallaLupsasca20}:
+\begin{equation}\label{eq:bardeen_xi_eta}
+\xi(r) = -\frac{r^2(r - 3M) + a^2(r + M)}{a(r - M)}, \qquad
+\eta(r) = -\frac{r^3\bigl[r(r - 3M)^2 - 4a^2 M\bigr]}{a^2(r - M)^2},
+\end{equation}
+with screen coordinates \leavevmode\phantomsection\label{nt:alphabeta}$\alpha := -\xi/\sin\theta_o$ and $\beta := \pm\sqrt{\eta + a^2\cos^2\theta_o - \xi^2\cot^2\theta_o}$. For an edge-on observer ($\theta_o = \pi/2$), $\alpha(r) = -\xi(r)$ and $\beta(r) = \pm\sqrt{\eta(r)}$. Define the edge-on vertical shadow height \leavevmode\phantomsection\label{nt:Hsh}$H_{\sh}(\chi) := 2\max_{r\in[r_{\ph}^+,r_{\ph}^-]}\sqrt{\eta(r)}$, horizontal width \leavevmode\phantomsection\label{nt:Wsh}$W_{\sh}(\chi) := \alpha(r_{\ph}^-) - \alpha(r_{\ph}^+)$, and horizontal centroid shift \leavevmode\phantomsection\label{nt:acen}$\Delta\alpha_{\cen}(\chi) := \frac{1}{2}[\alpha(r_{\ph}^-) + \alpha(r_{\ph}^+)]$.
+
+\begin{theorem}[Trigonometric photon orbits, spin-invariant shadow height, and D-shape squeeze]\label{thm:kerr_shadow}
+For every dimensionless Kerr spin $\chi = a/M \in [0, 1]$:
+\begin{enumerate}
+\item \emph{(Exact trigonometric equatorial and polar spherical photon orbits)} The prograde ($+$) and retrograde ($-$) equatorial photon radii \leavevmode\phantomsection\label{nt:rphpm}$r_{\ph}^\pm(\chi)$ (roots of $\eta(r) = 0$) and the zero-angular-momentum polar photon radius \leavevmode\phantomsection\label{nt:rph0}$r_{\ph}^0(\chi)$ (root of $\xi(r) = 0$) admit the exact closed forms \cite{BardeenPressTeukolsky72,Teo03}
+\begin{align}
+r_{\ph}^\pm(\chi) &= 2M\left[1 + \cos\!\left(\frac{2}{3}\arccos(\mp\chi)\right)\right] \in [M, 4M], \label{eq:rph_eq} \\
+r_{\ph}^0(\chi) &= M\left[1 + 2\sqrt{1 - \frac{\chi^2}{3}}\,\cos\!\left(\frac{1}{3}\arccos\frac{1 - \chi^2}{(1 - \chi^2/3)^{3/2}}\right)\right] \in \bigl[(1+\sqrt{2})M, 3M\bigr]. \label{eq:rph_pol}
+\end{align}
+\item \emph{(Spin-invariant edge-on shadow vertical height \cite{Tsupko17,PerlickTsupko22})} For every $\chi \in (0, 1]$, the unique maximum of $\eta(r)$ on $[r_{\ph}^+, r_{\ph}^-]$ occurs identically at the Schwarzschild radius $r = 3M$ independently of spin, where $\xi(3M) = -2a$ and $\eta(3M) \equiv 27M^2$. Consequently, the edge-on shadow vertical height is strictly spin-invariant:
+\begin{equation}\label{eq:Hsh_invariant}
+H_{\sh}(\chi) \;\equiv\; 6\sqrt{3}\,M \approx 10.392305\,M \qquad \forall\,\chi \in [0, 1].
+\end{equation}
+\item \emph{(Horizontal width squeeze, D-shaped aspect ratio, and centroid shift)} Between $\chi = 0$ and $\chi = 1$, the horizontal shadow width contracts from $W_{\sh}(0) = 6\sqrt{3}\,M$ to the extremal value $W_{\sh}(1) = 9M$ (spanning $\alpha \in [-2M, 7M]$, with extremal NHEK vertical edge at $\alpha = -2M$, $|\beta| \le \sqrt{3}\,M$ and aspect ratio $W_{\sh}(1)/H_{\sh}(1) = \sqrt{3}/2 \approx 0.866025$), while the horizontal centroid shifts from $\Delta\alpha_{\cen}(0) = 0$ to $\Delta\alpha_{\cen}(1) = 2.5M$ (with small-spin expansion $\Delta\alpha_{\cen}(\chi) = 2M\chi + O(\chi^3)$; numerical evaluation across $\chi\in(0,1)$ in \Cref{fig:width_cen} shows both variations to be monotone).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Setting $\eta(r) = 0$ in~\eqref{eq:bardeen_xi_eta} gives $r(r - 3M)^2 = 4a^2 M$. Substituting $r = 2M(1 + \cos\varphi)$ reduces the cubic to $4\cos^3\varphi - 3\cos\varphi = \cos(3\varphi) = 2\chi^2 - 1 = \cos(2\arccos(\mp\chi))$ (since $\cos(2\theta) = 2\cos^2\theta - 1$), yielding $\varphi = \frac{2}{3}\arccos(\mp\chi)$ and~\eqref{eq:rph_eq}. Setting $\xi(r) = 0$ gives the depressed cubic $u^3 - (3M^2 - a^2)u - 2M(M^2 - a^2) = 0$ in \leavevmode\phantomsection\label{nt:ucard}$u := r - M$, whose trigonometric Cardano solution with $p = 3M^2 - a^2$ and $q = 2M(M^2 - a^2)$ is $u = 2\sqrt{p/3}\cos(\frac{1}{3}\arccos(\frac{q}{2(p/3)^{3/2}}))$, proving~\eqref{eq:rph_pol}; at $\chi = 1$, $r^3 - 3Mr^2 + M^2 r + M^3 = (r-M)(r^2 - 2Mr - M^2) = 0$ gives $r_{\ph}^0(1) = (1+\sqrt{2})M$.
+
+(2)~Writing $\eta(r) = -\frac{r^4(r-3M)^2}{a^2(r-M)^2} + \frac{4Mr^3}{(r-M)^2}$ and differentiating term by term using $\frac{d}{dr}\bigl[\frac{r^2(r-3M)}{r-M}\bigr] = \frac{2r(r^2 - 3Mr + 3M^2)}{(r-M)^2}$ and $\frac{d}{dr}\bigl[\frac{4Mr^3}{(r-M)^2}\bigr] = \frac{4Mr^2(r - 3M)}{(r-M)^3}$ yields the exact factorization
+\[
+\eta'(r) = -\frac{4r^2(r - 3M)}{a^2(r - M)^3}\bigl[r(r^2 - 3Mr + 3M^2) - a^2 M\bigr] = -\frac{4r^2(r - 3M)}{a^2(r - M)^3}\bigl[(r - M)^3 + M(M^2 - a^2)\bigr].
+\]
+Because $(r - M)^3 + M(M^2 - a^2) > 0$ strictly for every $r > M$ and every $a \in (0, M]$, we have $\eta'(r) > 0$ on $(r_{\ph}^+, 3M)$, $\eta'(3M) = 0$, and $\eta'(r) < 0$ on $(3M, r_{\ph}^-)$. Thus $r = 3M$ is the unique global maximum of $\eta(r)$ for every $\chi \in (0, 1]$, where~\eqref{eq:bardeen_xi_eta} gives $\xi(3M) = -\frac{4Ma^2}{2Ma} = -2a$ and $\eta(3M) = \frac{27M^3(4a^2 M)}{4M^2 a^2} = 27M^2$ identically, proving $H_{\sh}(\chi) = 2\sqrt{27M^2} = 6\sqrt{3}\,M$.
+
+(3)~At the equatorial endpoints $\eta(r_{\ph}^\pm) = 0$, $r_{\ph}^-(1) = 4M$ gives $\xi(4M) = -\frac{16M^3 + 5M^3}{3M^2} = -7M$ ($\alpha = +7M$), whereas as $\chi \to 1^-$ and $r_{\ph}^+ \to M^+$, $\xi(r_{\ph}^+) \to +2M$ ($\alpha = -2M$) while $\lim_{r\to M^+, a=M}\eta(r) = \lim_{r\to M^+} \frac{-r^3(r-M)^2(r-4M)}{M^2(r-M)^2} = 3M^2$ (vertical NHEK segment $|\beta| \le \sqrt{3}\,M$). Thus $W_{\sh}(1) = 7M - (-2M) = 9M$, $W_{\sh}(1)/H_{\sh}(1) = 9/(6\sqrt{3}) = \sqrt{3}/2$, and $\Delta\alpha_{\cen}(1) = \frac{1}{2}(7M - 2M) = 2.5M$. Expanding~\eqref{eq:rph_eq} to $O(\chi)$ gives $r_{\ph}^\pm = 3M \mp \frac{2}{\sqrt{3}}a + O(a^2)$, yielding $\alpha(r_{\ph}^\pm) = \mp 3\sqrt{3}\,M + 2a + O(a^2)$ and $\Delta\alpha_{\cen}(\chi) = 2M\chi + O(\chi^3)$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_kerr_photon_orbits_critical_curve.pdf}
+\caption{Kerr spherical photon orbits and edge-on critical curves (\Cref{thm:kerr_shadow}). (a)~Exact trigonometric radii $r_{\ph}^+(\chi)$, $r_{\ph}^0(\chi)$, and $r_{\ph}^-(\chi)$ above the event horizon $r_+$. (b)~Edge-on Bardeen critical curves across $\chi \in \{0, 0.70, 0.95, 1^-\}$ showing exact spin-invariant height $H_{\sh} \equiv 6\sqrt{3}\,M$ and extremal D-shape with NHEK edge at $\alpha = -2M$, $|\beta| \le \sqrt{3}\,M$.}
+\label{fig:kerr_shadow}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_shadow_width_invariant_height_centroid.pdf}
+\caption{Shadow width contraction and frame-dragging centroid shift (\Cref{thm:kerr_shadow}). (a)~Horizontal shadow width $W_{\sh}(\chi)$ contracting from $6\sqrt{3}\,M$ to $9M$ against the constant vertical height $6\sqrt{3}\,M$. (b)~Exact horizontal centroid shift $\Delta\alpha_{\cen}(\chi)$ from $0$ to $2.5M$ versus the linear small-spin law $2\chi M$.}
+\label{fig:width_cen}
+\end{figure}
+
+\section{Photon-Ring Lyapunov Exponents and Walker--Penrose Polarimetry}\label{sec:lyapunov}
+
+A nearly bound null ray executing $n$ half-orbits around a spherical photon sphere at radius $r_0$ separates radially from the sphere as $\delta r_n \approx \delta r_0\,e^{n\gamma_L}$, where the half-orbit Lyapunov exponent \leavevmode\phantomsection\label{nt:gammaL}$\gamma_L$ governs the exponential flux demagnification $F_{n+1}/F_n \approx e^{-\gamma_L}$ of successive photon subrings \cite{Cardoso09Lyapunov,Johnson20PhotonRing,GrallaLupsasca20}. In Mino time \leavevmode\phantomsection\label{nt:lambdaM}$\lambda$ ($d\lambda = d\tau_{\mathrm{aff}}/\Sigma$), the radial equation is $(dr/d\lambda)^2 = R(r)$, so perturbations grow as $e^{\kappa_r\lambda}$ with radial instability rate \leavevmode\phantomsection\label{nt:kapr}$\kappa_r(r_0) := \sqrt{R''(r_0)/2}$, while the polar half-orbit Mino period is \leavevmode\phantomsection\label{nt:Gtheta}$G_\theta := \int_{\theta_-}^{\theta_+} \frac{d\theta}{\sqrt{\Theta(\theta)}}$ (polar potential \leavevmode\phantomsection\label{nt:Thetapot}$\Theta(\theta) := \eta + a^2\cos^2\theta - \xi^2\cot^2\theta$), giving the polar half-orbit Lyapunov exponent \leavevmode\phantomsection\label{nt:gammath}$\gamma_\theta := \kappa_r G_\theta$ \cite{Johnson20PhotonRing}. For equatorial orbits, the azimuthal half-orbit exponent is \leavevmode\phantomsection\label{nt:gammaphi}$\gamma_\phi^\pm := \kappa_r \pi / |d\phi/d\lambda|$. Along every Kerr null geodesic, parallel transport of the linear polarization vector \leavevmode\phantomsection\label{nt:fpol}$f^\mu$ preserves the complex Walker--Penrose constant \leavevmode\phantomsection\label{nt:kappaWP}$\kappa_{\mathrm{WP}} = \kappa_1 + i\kappa_2$ \cite{WalkerPenrose70,Himwich20Polarization}, encoding the azimuthal polarization mode \leavevmode\phantomsection\label{nt:beta2}$\beta_2$ \cite{Palumbo20Beta2}.
+
+\begin{theorem}[Exact Kerr photon-ring Lyapunov bounds]\label{thm:lyapunov_polar}
+For unstable spherical photon orbits in Kerr spacetime ($\chi = a/M \in [0, 1]$):
+\begin{enumerate}
+\item \emph{(Universal equatorial polar Lyapunov invariance)} At both equatorial photon radii $r_{\ph}^\pm(\chi)$ (where $\eta = 0$), the impact parameter satisfies the exact identities
+\begin{equation}\label{eq:eq_lyap_id}
+\xi^2 - a^2 \;\equiv\; 3\bigl(r_{\ph}^\pm\bigr)^2, \qquad
+\frac{1}{2}R''(r_{\ph}^\pm) = 6\bigl(r_{\ph}^\pm\bigr)^2 + a^2 - \xi^2 \;\equiv\; 3\bigl(r_{\ph}^\pm\bigr)^2.
+\end{equation}
+Because polar oscillations near $\theta = \pi/2$ obey $\Theta(\theta) \approx \eta - (\xi^2 - a^2)(\theta - \pi/2)^2$ with half-period $G_\theta = \pi/\sqrt{\xi^2 - a^2}$, the equatorial polar Lyapunov exponent is identically spin-invariant:
+\begin{equation}\label{eq:gammath_pi}
+\gamma_\theta^\pm(\chi) = \sqrt{3}\,r_{\ph}^\pm \cdot \frac{\pi}{\sqrt{3}\,r_{\ph}^\pm} \;\equiv\; \pi \qquad \forall\,\chi \in [0, 1].
+\end{equation}
+\item \emph{(Exact polar-orbit elliptic Lyapunov dip and extremal algebraic bound)} Along the zero-angular-momentum polar orbit ($\xi = 0$, $r_0 = r_{\ph}^0(\chi)$), the Carter constant is \leavevmode\phantomsection\label{nt:eta0}$\eta_0 = \frac{2r_0^3 + a^2(r_0 + M)}{r_0 - M}$, and the polar half-orbit Lyapunov exponent evaluates in terms of the complete elliptic integral of the first kind \leavevmode\phantomsection\label{nt:Kint}$K(m)$ to \cite{Johnson20PhotonRing}
+\begin{equation}\label{eq:gamma_polar}
+\gamma_\theta\bigl(r_{\ph}^0(\chi)\bigr) = \frac{2\sqrt{6r_0^2 + a^2 - \eta_0}}{\sqrt{\eta_0 + a^2}}\,K\!\left(\frac{a^2}{\eta_0 + a^2}\right),
+\end{equation}
+which transitions from $\pi$ at $\chi = 0$ ($e^{-\pi} \approx 0.043214$) to the exact extremal algebraic constant at $\chi = 1$ ($r_0 = (1+\sqrt{2})M$, $\eta_0 = (11 + 8\sqrt{2})M^2$; monotone decrease across $\chi\in(0,1)$ is verified numerically in \Cref{fig:lyapunov}):
+\begin{equation}\label{eq:gamma_polar_ext}
+\gamma_\theta\bigl(r_{\ph}^0(1)\bigr) = \frac{\sqrt{8 + 4\sqrt{2}}}{1 + \sqrt{2}}\,K\!\left(\frac{3 - 2\sqrt{2}}{4}\right) \approx 2.430896, \qquad e^{-\gamma_\theta} \approx 0.087958.
+\end{equation}
+\item \emph{(Spin-dependent azimuthal exponents)} Along equatorial orbits, the azimuthal half-orbit exponent is $\gamma_\phi^\pm(\chi) = \frac{\sqrt{3}\pi r_{\ph}^\pm}{|a(2Mr_{\ph}^\pm - a\xi)/\Delta(r_{\ph}^\pm) + \xi|}$, with prograde $\gamma_\phi^+(\chi) \to 0$ as $\chi \to 1^-$ and retrograde endpoint values $\gamma_\phi^-(0) = \pi$ and $\gamma_\phi^-(1) = \frac{3\sqrt{3}\pi}{4} \approx 4.0810$ (monotone growth of $\gamma_\phi^-$ across $\chi \in (0, 1)$ is verified numerically in \Cref{fig:lyapunov}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~From~\eqref{eq:R_pot} at $\eta = 0$, $R(r) = r^4 + (a^2 - \xi^2)r^2 + 2M(\xi - a)^2 r$. At a double root $r = r_{\ph}^\pm$, $R(r) = 0$ and $R'(r) = 0$, giving $r^3 + (a^2 - \xi^2)r + 2M(\xi - a)^2 = 0$ and $4r^3 + 2(a^2 - \xi^2)r + 2M(\xi - a)^2 = 0$. Subtracting the first equation from the second yields $3r^3 + (a^2 - \xi^2)r = 0$, i.e., $\xi^2 - a^2 \equiv 3r^2$. Differentiating $R(r)$ twice gives $\frac{1}{2}R''(r) = 6r^2 + a^2 - \xi^2 = 3r^2$, establishing~\eqref{eq:eq_lyap_id}. Taking the equatorial limit $\eta \to 0^+$ with polar turning points $\cos\theta_\pm = \pm\sqrt{\eta/(\xi^2 - a^2)}$ and substituting $\cos\theta = \cos\theta_+ \sin\varphi$ yields $\Theta(\theta) = \eta - (\xi^2 - a^2)\cos^2\theta + O(\eta^2)$ and $G_\theta = \int_{-\pi/2}^{\pi/2} \frac{d\varphi}{\sqrt{\xi^2 - a^2}} = \frac{\pi}{\sqrt{\xi^2 - a^2}} = \frac{\pi}{\sqrt{3}\,r_{\ph}^\pm}$. Multiplying by $\kappa_r = \sqrt{3}\,r_{\ph}^\pm$ cancels $r_{\ph}^\pm$ identically, proving~\eqref{eq:gammath_pi}.
+
+(2)~Setting $\xi = 0$ in~\eqref{eq:R_pot} gives $R(r) = (r^2 + a^2)^2 - \Delta(\eta + a^2) = r^4 + (a^2 - \eta)r^2 + 2M(\eta + a^2)r - a^2\eta$. Setting $R'(r_0) = 4r_0^3 + 2(a^2 - \eta_0)r_0 + 2M(\eta_0 + a^2) = 0$ solves directly for $\eta_0 = \frac{2r_0^3 + a^2(r_0 + M)}{r_0 - M}$, while $\frac{1}{2}R''(r_0) = 6r_0^2 + a^2 - \eta_0$. For $\xi = 0$, $\Theta(\theta) = \eta_0 + a^2\cos^2\theta$, so substituting $\theta = \pi/2 - \varphi$ gives
+\[
+G_\theta = \int_0^\pi \frac{d\theta}{\sqrt{\eta_0 + a^2\cos^2\theta}} = \frac{2}{\sqrt{\eta_0 + a^2}}\int_0^{\pi/2}\frac{d\varphi}{\sqrt{1 - \frac{a^2}{\eta_0 + a^2}\sin^2\varphi}} = \frac{2}{\sqrt{\eta_0 + a^2}}\,K\!\left(\frac{a^2}{\eta_0 + a^2}\right),
+\]
+proving~\eqref{eq:gamma_polar}. At $\chi = 1$, $r_0 = (1+\sqrt{2})M$ gives $\eta_0 = \frac{2(1+\sqrt{2})^3 + 2 + \sqrt{2}}{\sqrt{2}}M^2 = (11 + 8\sqrt{2})M^2$, $\eta_0 + M^2 = (12 + 8\sqrt{2})M^2 = (2 + 2\sqrt{2})^2 M^2$, $6r_0^2 + M^2 - \eta_0 = (8 + 4\sqrt{2})M^2$, and $\frac{M^2}{\eta_0 + M^2} = \frac{1}{12 + 8\sqrt{2}} = \frac{3 - 2\sqrt{2}}{4}$, establishing~\eqref{eq:gamma_polar_ext}.
+
+(3)~In Mino time, $d\phi/d\lambda = \frac{a(2Mr - a\xi)}{\Delta} + \frac{\xi}{\sin^2\theta}$, so the equatorial half-orbit period $\Delta\lambda = \pi/|d\phi/d\lambda|$ multiplied by $\kappa_r = \sqrt{3}\,r_{\ph}^\pm$ gives $\gamma_\phi^\pm(\chi)$. As $\chi \to 1^-$, $r_{\ph}^+ \to M^+$ drives $\Delta(r_{\ph}^+) \to 0$ and $|d\phi/d\lambda| \to \infty$, hence $\gamma_\phi^+(\chi) \to 0$. At $\chi = 1$, the retrograde orbit has $r_{\ph}^- = 4M$, $\xi = -7M$, and $\Delta(4M) = 9M^2$, giving $d\phi/d\lambda = M(8M^2 + 7M^2)/(9M^2) - 7M = -\frac{16}{3}M$ and therefore $\gamma_\phi^-(1) = \frac{4\sqrt{3}\pi M}{16M/3} = \frac{3\sqrt{3}\pi}{4} \approx 4.0810$.
+\end{proof}
+
+\begin{remark}[Large-$n$ Walker--Penrose $\beta_2$ phase conjugation \cite{Himwich20Polarization}]\label{rem:beta2}
+For face-on ($\theta_o = 0$) axisymmetric optically thin synchrotron emission confined to the equatorial plane, the complex Walker--Penrose constant obeys $\kappa_{\mathrm{WP}} = -(\alpha + i\beta)(f^\alpha - i f^\beta)$ at infinity (up to overall sign) \cite{Himwich20Polarization}. When the emitter magnetic field is purely equatorial or purely vertical (so reflection across the equatorial plane mirrors the synchrotron direction $\mathbf{k}\times\mathbf{B}$; mixed horizontal-plus-vertical fields break this reflection symmetry), consecutive high-order ($n \gg 1$) photon subrings asymptotically sample the same emission radius with reversed polar momentum $k^\theta \mapsto -k^\theta$ and antipodal arrival azimuth, yielding the asymptotic phase-conjugation relation
+\begin{equation}\label{eq:beta2_flip}
+\beta_2^{(n+1)} \approx \overline{\beta_2^{(n)}} \quad\Longrightarrow\quad \arg\beta_2^{(n)} \approx (-1)^n \arg\beta_2^{(0)} \qquad (n \gg 1),
+\end{equation}
+with finite-$n$ departures arising from differences in emission radius and ray inclination between $n = 0$, $1$, and $2$ \cite{Himwich20Polarization,Palumbo20Beta2}.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_photon_ring_lyapunov_demagnification.pdf}
+\caption{Exact Kerr photon-ring Lyapunov exponents and subring demagnification (\Cref{thm:lyapunov_polar}). (a)~Equatorial polar invariance $\gamma_\theta^\pm \equiv \pi$, polar-orbit elliptic dip $\pi \to 2.431$, and spin-dependent azimuthal exponents $\gamma_\phi^\pm(\chi)$. (b)~Polar $n=1, 2$ flux demagnification $e^{-n\gamma_\theta}$ versus Schwarzschild $e^{-\pi} = 0.0432$.}
+\label{fig:lyapunov}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_walker_penrose_polarimetry_vlbi.pdf}
+\caption{Large-$n$ Walker--Penrose polarimetric conjugation and space-VLBI visibility schematic (\Cref{sec:lyapunov}). (a)~Large-$n$ alternating sign of $\arg\beta_2^{(n)} \approx (-1)^n\arg\beta_2^{(0)}$ for equatorial-plane or purely vertical axisymmetric magnetic fields \cite{Himwich20Polarization}, with the EHT M87* range \cite{EHT21M87VII,Palumbo20Beta2}. (b)~Illustrative schematic of interferometric visibility decay (using assumed Gaussian widths of $6\,\mathrm{G}\lambda$ for $n=0$, $140\,\mathrm{G}\lambda$ for $n=1$, and a flat $n=2$ floor) separating Earth-baseline direct emission from space-VLBI photon subrings \cite{Johnson20PhotonRing}.}
+\label{fig:polarimetry}
+\end{figure}
+
+\section{First-Principles CGS Jet Power and EHT Confrontation}\label{sec:eht}
+
+Restoring physical constants $G$ and $c$, define the gravitational radius \leavevmode\phantomsection\label{nt:rg}$r_g := GM/c^2$ and angular gravitational radius \leavevmode\phantomsection\label{nt:thetag}$\theta_g := GM/(c^2 d)$ at distance \leavevmode\phantomsection\label{nt:dist}$d$, and let \leavevmode\phantomsection\label{nt:Phihem}$\Phi_{\hem}$ denote the one-hemisphere magnetic flux threading the event horizon in Gaussian CGS units.
+
+\begin{theorem}[Leading-order split-monopole CGS Blandford--Znajek luminosity and shadow envelopes]\label{thm:cgs_bridge}
+In Gaussian CGS and SI units:
+\begin{enumerate}
+\item \emph{(Leading-order $O(\Omega_H^2)$ split-monopole Poynting luminosity)} In the slow-spin spherical-horizon limit (where $r_+^2 + a^2 = r_+^2 + O(a^2)$), integrating the Znajek horizon Poynting flux \leavevmode\phantomsection\label{nt:Srflux}$S_r = \frac{1}{4\pi c}\Omega_F(\Omega_H - \Omega_F)(r_+^2\sin^2\theta)B_n^2$ for a uniform radial split-monopole field \leavevmode\phantomsection\label{nt:Bnfield}$B_n = \Phi_{\hem}/(2\pi r_+^2)$ over both hemispheres ($\theta \in [0,\pi]$) cancels $r_+$ identically and yields the leading-order Blandford--Znajek luminosity \cite{BlandfordZnajek77,Tchekhovskoy10}
+\begin{equation}\label{eq:bz_cgs_general}
+P_{\BZ}^{(2)}(w_F) = \frac{w_F(1 - w_F)}{6\pi^2 c}\,\Phi_{\hem}^2\,\Omega_H^2.
+\end{equation}
+At impedance matching $w_F = 1/2$ ($\kappa_{\BZ} = \frac{1}{6\pi}$), substituting the Wald-restored horizon flux $\Phi_{\hem} = 4\pi B_0 r_g^2$ and $\Omega_H = (c/r_g)(M\Omega_H)$ yields the parameter-free leading-order CGS scaling
+\begin{equation}\label{eq:bz_cgs_exact}
+P_{\BZ}^{(2)}\!\left(\tfrac{1}{2}\right) = \frac{\kappa_{\BZ}}{4\pi c}\,\Phi_{\hem}^2\,\Omega_H^2 = \frac{2}{3}\,c\,r_g^2\,B_0^2\,(M\Omega_H)^2,
+\end{equation}
+while the high-spin force-free numerical fit of Tchekhovskoy, Narayan, and McKinney \cite{Tchekhovskoy10} multiplies~\eqref{eq:bz_cgs_exact} by the dimensionless factor $f(\Omega_H) = 1 + 1.38(M\Omega_H)^2 - 9.2(M\Omega_H)^4$ (which equals $1.047$ at $\chi = 0.90$).
+\item \emph{(Face-on and edge-on angular shadow envelopes and horizon Wald EMF)} By \Cref{thm:kerr_shadow}, an edge-on observer ($\theta_o = \pi/2$) sees a Kerr critical curve whose horizontal width spans $[9\theta_g, 6\sqrt{3}\theta_g]$ across $\chi \in [0, 1]$ with constant vertical height $6\sqrt{3}\theta_g$, whereas a face-on observer ($\theta_o = 0$) sees an exact circle of diameter \leavevmode\phantomsection\label{nt:Dface}$D_{\mathrm{face}}(\chi) = 2\sqrt{\eta_0(\chi) + a^2}\,\theta_g/M$ transitioning from $6\sqrt{3}\theta_g \approx 10.3923\,\theta_g$ ($\chi = 0$) to $4\sqrt{3+2\sqrt{2}}\,\theta_g \approx 9.6569\,\theta_g$ ($\chi = 1$; monotone decrease across $\chi\in(0,1)$ is verified numerically in \Cref{fig:eht_shadow}). In SI units (with $B_0$ in Tesla), the maximum horizon Wald potential drop is \leavevmode\phantomsection\label{nt:DeltaPhiH}$\Delta\Phi_H = \chi r_g c B_0$, while the Eddington horizon magnetic field scales as \leavevmode\phantomsection\label{nt:BEdd}$B_{\Edd}(M) := \sqrt{2 L_{\Edd}/(r_g^2 c)} \propto M^{-1/2}$ (where \leavevmode\phantomsection\label{nt:LEdd}$L_{\Edd}$ is the Eddington luminosity).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~In the slow-spin spherical-horizon limit ($r_+^2 + a^2 \to r_+^2$), integrating $S_r$ over the sphere $dA = 2\pi r_+^2\sin\theta\,d\theta$ gives
+\begin{align*}
+P_{\BZ}^{(2)}(w_F) &= \frac{w_F(1-w_F)\Omega_H^2}{4\pi c}\left(\frac{\Phi_{\hem}}{2\pi r_+^2}\right)^2 (2\pi r_+^4)\int_0^\pi \sin^3\theta\,d\theta \\
+&= \frac{w_F(1-w_F)}{8\pi^2 c}\,\Phi_{\hem}^2\Omega_H^2\cdot\frac{4}{3} = \frac{w_F(1-w_F)}{6\pi^2 c}\,\Phi_{\hem}^2\Omega_H^2,
+\end{align*}
+proving~\eqref{eq:bz_cgs_general}. Setting $w_F = 1/2$ gives $\frac{1}{24\pi^2 c} = \frac{1/(6\pi)}{4\pi c} = \frac{\kappa_{\BZ}}{4\pi c}$ (matching \cite{BlandfordZnajek77,Tchekhovskoy10}), and inserting $\Phi_{\hem}^2 = 16\pi^2 B_0^2 r_g^4$ and $\Omega_H^2 = (c^2/r_g^2)(M\Omega_H)^2$ yields $\frac{16\pi^2}{24\pi^2} c r_g^2 B_0^2(M\Omega_H)^2 = \frac{2}{3}c r_g^2 B_0^2(M\Omega_H)^2$, proving~\eqref{eq:bz_cgs_exact}. At finite spin $\chi$, the horizon area element is $(r_+^2+a^2)\sin\theta$ and higher-order Grad--Shafranov terms enter at $O((M\Omega_H)^4)$ via $f(\Omega_H)$ \cite{Tchekhovskoy10}.
+
+(2)~Multiplying the edge-on bounds $W_{\sh}(\chi) \in [9M, 6\sqrt{3}M]$ and $H_{\sh}(\chi) \equiv 6\sqrt{3}M$ from \Cref{thm:kerr_shadow} by $\theta_g/M$ yields $[9\theta_g, 6\sqrt{3}\theta_g]$. At $\theta_o = 0$, only zero-angular-momentum ($\xi = 0$) polar spherical orbits reach the observer, yielding a circular shadow of radius $\sqrt{\eta_0(\chi) + a^2}$ equal to $3\sqrt{3}M$ at $\chi = 0$ and $\sqrt{(11 + 8\sqrt{2}) + 1}\,M = 2\sqrt{3+2\sqrt{2}}\,M$ at $\chi = 1$ (using \Cref{thm:lyapunov_polar}(2)), giving the face-on endpoint diameters $6\sqrt{3}\theta_g$ and $4\sqrt{3+2\sqrt{2}}\,\theta_g$. From \Cref{thm:wald_meissner}, the vacuum Wald potential drop $\Delta\Phi_W|_{Q=0} = a B_0$ restores $c$ in SI as $\chi r_g c B_0$, and equating $4\pi r_g^2 c (B_{\Edd}^2/8\pi) = L_{\Edd}$ gives $B_{\Edd} = \sqrt{2 L_{\Edd}/(r_g^2 c)} \propto M^{1/2}/M = M^{-1/2}$.
+\end{proof}
+
+\begin{proposition}[Quantitative confrontation with EHT M87* and Sgr~A* observations]\label{prop:eht_confrontation}
+Evaluating \Cref{thm:cgs_bridge} with CODATA 2018 / IAU 2015 constants yields:
+\begin{enumerate}
+\item \emph{(M87* inclination-aware shadow and jet power)} For $M = 6.5\times 10^9\,M_\odot$ and $d = 16.8\,\mathrm{Mpc}$ ($r_g = 9.598\times 10^{14}\,\mathrm{cm}$, $\theta_g = 3.819\,\mu\mathrm{as}$) \cite{EHT19M87I,EHT19M87VI}, M87* is viewed nearly face-on at jet inclination $\theta_o \approx 17^\circ$ \cite{Walker18M87Jet,EHT19M87V}. For an exact face-on observer ($\theta_o = 0$), \Cref{thm:cgs_bridge}(2) gives the circular critical-curve diameter span $[36.88, 39.69]\,\mu\mathrm{as}$, whereas at $\theta_o = 17^\circ$ numerical critical-curve integration yields extents down to $36.64\,\mu\mathrm{as}$ wide by $37.19\,\mu\mathrm{as}$ high as $\chi \to 1^-$; across intermediate inclinations $\theta_o \in (0, \pi/2)$, numerical scanning brackets the critical-curve extents within $[9.002\,\theta_g, 10.392\,\theta_g] = [34.38, 39.69]\,\mu\mathrm{as}$ (matching the analytic edge-on width range $[9\theta_g, 6\sqrt{3}\theta_g] = [34.37, 39.69]\,\mu\mathrm{as}$), consistent with the EHT 2019 ring diameter $42 \pm 3\,\mu\mathrm{as}$ once the modest astrophysical emission-to-critical-curve offset is accounted for \cite{EHT19M87V,Psaltis20EHT}. At $\chi = 0.90$ ($M\Omega_H = 0.3135$, where the high-spin force-free factor is $f(\Omega_H) = 1.047$ \cite{Tchekhovskoy10}), the leading-order scaling~\eqref{eq:bz_cgs_exact} produces $P_{\BZ}^{(2)} = 1.63\times 10^{42}\,\mathrm{erg/s}$ at $B_0 = 30\,\mathrm{G}$, $1.81\times 10^{43}\,\mathrm{erg/s}$ at $B_0 = 100\,\mathrm{G}$, and $1.13\times 10^{44}\,\mathrm{erg/s}$ at $B_0 = 250\,\mathrm{G}$ (shifted by $+4.7\%$ upon including $f(\Omega_H)$)---spanning the observed M87* jet luminosity $10^{42}\text{--}10^{44}\,\mathrm{erg/s}$ \cite{EHT19M87V,EHT21M87VIII} (consistent with horizon flux freezing from the $1\text{--}30\,\mathrm{G}$ emitting-ring field inferred in EHT Paper~VIII \cite{EHT21M87VIII})---while generating a relativistic horizon EMF $\Delta\Phi_H = 2.59\times 10^{19}\,\mathrm{V}$ at $100\,\mathrm{G}$, within an order of magnitude of ultra-high-energy cosmic-ray energies.
+\item \emph{(Sgr~A* shadow bounds)} For $M = 4.0\times 10^6\,M_\odot$ and $d = 8.15\,\mathrm{kpc}$ ($\theta_g = 4.844\,\mu\mathrm{as}$) \cite{GRAVITY18,Do19SgrA,EHT22SgrAI}, the analytic edge-on horizontal width spans $[43.60, 50.35]\,\mu\mathrm{as}$ and the face-on circular diameter spans $[46.78, 50.35]\,\mu\mathrm{as}$ (with numerical intermediate-inclination extents lying inside $[43.60, 50.35]\,\mu\mathrm{as}$), bracketed directly inside the EHT 2022 shadow measurement $48.7 \pm 7.0\,\mu\mathrm{as}$ \cite{EHT22SgrAI,EHT22SgrAVI,EHT24SgrAVIII}.
+\end{enumerate}
+\end{proposition}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_eht_m87_sgra_shadow_confrontation.pdf}
+\caption{Confrontation of Kerr shadow bounds with EHT observations (\Cref{thm:cgs_bridge,prop:eht_confrontation}). (a)~M87* face-on ($\theta_o = 0$) circular diameter $[36.88, 39.69]\,\mu\mathrm{as}$ (at $\theta_o = 17^\circ$ reaching $36.64\,\mu\mathrm{as}$ wide by $37.19\,\mu\mathrm{as}$ high near $\chi = 1$) and edge-on width bounds $[34.37, 39.69]\,\mu\mathrm{as}$ against the EHT 2019 ring diameter $42 \pm 3\,\mu\mathrm{as}$ \cite{EHT19M87I}. (b)~Sgr~A* edge-on width bounds $[43.60, 50.35]\,\mu\mathrm{as}$ and face-on diameter $[46.78, 50.35]\,\mu\mathrm{as}$ against the EHT 2022 shadow $48.7 \pm 7.0\,\mu\mathrm{as}$ \cite{EHT22SgrAI}.}
+\label{fig:eht_shadow}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_m87_bz_jet_power_magnetic_field.pdf}
+\caption{M87* Blandford--Znajek jet power and required horizon magnetic field (\Cref{thm:cgs_bridge,prop:eht_confrontation}). (a)~Leading-order CGS jet power~\eqref{eq:bz_cgs_exact} across $\chi$ for $B_0 \in \{30, 100, 250\}\,\mathrm{G}$ versus the observed M87* jet range. (b)~Required horizon field $B_0(\chi)$ for $P_{\jet} \in \{10^{42}, 10^{43}, 10^{44}\}\,\mathrm{erg/s}$.}
+\label{fig:m87_bz}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_multiscale_magnetosphere_wald_emf.pdf}
+\caption{Multi-scale black-hole magnetosphere landscape (\Cref{thm:cgs_bridge,prop:eht_confrontation}). (a)~Eddington field $B_{\Edd}(M) \propto M^{-1/2}$ and sub-Eddington MAD band across nine decades in mass with M87* and Sgr~A* benchmarks \cite{EHT21M87VIII,EHT24SgrAVIII}. (b)~Horizon Wald EMF $\Delta\Phi_H$ versus the $10^{20}\,\mathrm{eV}$ GZK cosmic-ray scale.}
+\label{fig:multiscale}
+\end{figure}
+
+\section{Independent High-Precision ARB and Numerical Verification}\label{sec:numerics}
+
+Every algebraic identity, spin-down integral, spherical photon-orbit root, Lyapunov exponent, and CGS conversion in \Cref{thm:wald_meissner,thm:bz_spindown,thm:kerr_shadow,thm:lyapunov_polar,thm:cgs_bridge} and \Cref{prop:eht_confrontation} is verified independently by a standalone Python script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) using $110$-digit \texttt{python-flint} ARB ball arithmetic alongside independent \texttt{scipy} DOP853 spin-down ODE integration, direct DOP853 null-geodesic ray-tracing, and Gauss--Kronrod surface and elliptic quadrature. \Cref{tab:verification} summarizes all verified tolerances, and \Cref{fig:verif_summary} displays the ODE error profile and precision audit.
+
+\begin{table}[tbp]
+\centering
+\caption{Independent $110$-digit ARB ball-arithmetic and numerical verification summary across all five theorems.}
+\label{tab:verification}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.44\textwidth} >{\raggedright\arraybackslash}p{0.50\textwidth} @{}}
+\toprule
+\textbf{Theorem / Verification Check} & \textbf{Verified Bound / Value} \\
+\midrule
+Horizon Killing \& Meissner/Wald flux (\Cref{thm:wald_meissner}) & Killing $\le 1.93\times 10^{-109}$; flux $\le 1.83\times 10^{-108}$; quad. $8.46\times 10^{-11}$ \\
+$\Omega_H$ trig. id. \& BZ spin-down (\Cref{thm:bz_spindown}) & ARB $1.76\times 10^{-109}$; DOP853 ODE $3.61\times 10^{-15}$; $f_{\BZ}^{\max}=9.2057\%$ \\
+Photon cubics \& invariant $H_{\sh}$ (\Cref{thm:kerr_shadow}) & Cubics $\le 5.72\times 10^{-109}$; $H_{\sh}$ ARB $2.37\times 10^{-109}$; opt. $5.13\times 10^{-16}$ \\
+Eq. \& polar Lyapunov bounds (\Cref{thm:lyapunov_polar}) & Eq. id. $1.43\times 10^{-107}$; polar pot. $6.78\times 10^{-108}$; quad. $1.83\times 10^{-16}$ \\
+Azimuthal ray-tracing \& extremal $\gamma_\theta$ & Ray-trace rel. err. $2.29\times 10^{-4}$; $\gamma_\theta(1) = 2.430896$ \\
+CGS BZ identity \& EHT bounds (\Cref{thm:cgs_bridge,prop:eht_confrontation}) & CGS ARB $8.65\times 10^{-110}$; M87* face-on $36.88\text{--}39.69\,\mu\mathrm{as}$; Sgr~A* $43.60\text{--}50.35\,\mu\mathrm{as}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_verification_precision_summary.pdf}
+\caption{Independent numerical and ARB verification audit (\Cref{sec:numerics}). (a)~Relative error between direct DOP853 spin-down ODE integration and the closed-form solution~\eqref{eq:bz_spindown_exact} across $w_F \in [0.15, 0.95]$ (all points $< 4\times 10^{-15}$). (b)~Verified precision ($-\log_{10}\mathrm{error}$) across all seven ARB and two numerical checks.}
+\label{fig:verif_summary}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four concrete mathematical and astrophysical problems remain open beyond the five theorems proved here:
+\begin{enumerate}
+\item \emph{Exact nonlinear force-free Grad--Shafranov solutions at arbitrary spin.} \Cref{thm:bz_spindown} analyzes constant-$w_F$ Blandford--Znajek spin-down and split-monopole power. Proving global existence and sharp upper bounds on the field-line profile $w_F(\theta, \chi)$ for exact axisymmetric force-free Kerr magnetospheres at $\chi \to 1$ remains open \cite{Komissarov04,GrallaJacobson14,NathanailContopoulos14}.
+\item \emph{Non-stationary magnetic flux-eruption cycles and spin-down ceilings.} \Cref{thm:wald_meissner,thm:bz_spindown} treat stationary horizon flux and constant loading $w_F$. Proving time-averaged energy-extraction ceilings across cyclic MAD reconnection and flux-ejection flares \cite{Tchekhovskoy11MAD,Ripperda22} remains open.
+\item \emph{Sharp finite-inclination and non-Kerr shadow invariants.} \Cref{thm:kerr_shadow} proves exact spin-invariance of the edge-on vertical shadow height $H_{\sh} \equiv 6\sqrt{3}\,M$. Determining sharp two-sided bounds on shadow-height variations across inclination $\theta_o$ and parameterized beyond-Kerr deformations \cite{JohannsenPsaltis10,GrallaLupsascaMarrone20,Psaltis20EHT} remains open.
+\item \emph{Space-VLBI Bayesian bounds on subring demagnification and $\beta_2$ flip.} \Cref{thm:lyapunov_polar} establishes the exact Lyapunov exponent range, while the large-$n$ polarimetric remark discusses Walker--Penrose $\beta_2$ phase conjugation under equatorial-symmetric magnetic fields. Proving sharp information-theoretic sensitivity thresholds for simultaneously detecting $e^{-\gamma_\theta}$ and the $n=1$ EVPA sign flip in the presence of turbulent magnetized plasma emission \cite{Johnson20PhotonRing,Himwich20Polarization,Broderick22} remains open.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the $110$-digit ARB, DOP853 spin-down and ray-tracing ODE, and quadrature verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/kerr-magnetosphere-blandford-znajek-photon-rings}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. Observational constraints are taken directly from the cited peer-reviewed publications; the proofs are purely analytical and do not depend on numerical computation.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+{\sloppy
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, December 2026) drafted the proofs of \Cref{thm:wald_meissner,thm:bz_spindown,thm:kerr_shadow,thm:lyapunov_polar,thm:cgs_bridge} and \Cref{prop:eht_confrontation}, verified the $62$ external bibliographic records via live Crossref and OpenAlex DOI queries (alongside the $3$ Math Brain and Brain Framework references), wrote and executed the $110$-digit \texttt{python-flint} ARB, DOP853 ODE, ray-tracing, and quadrature script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}) producing all twelve figures, and prepared the LaTeX manuscript and linked notation table. Independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, December 2026) perform a non-author cold audit of the manuscript's proofs, physical claims, and release compliance. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+\par}
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Kerr63} R. P. Kerr, Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics, \emph{Physical Review Letters} \textbf{11} (1963), 237--238, \texttt{doi:10.1103/physrevlett.11.237}.
+
+\bibitem{Newman65} E. T. Newman, E. Couch, K. Chinnapared, A. Exton, A. Prakash, and R. Torrence, Metric of a Rotating, Charged Mass, \emph{Journal of Mathematical Physics} \textbf{6} (1965), 918--919, \texttt{doi:10.1063/1.1704351}.
+
+\bibitem{Carter68} B. Carter, Global Structure of the Kerr Family of Gravitational Fields, \emph{Physical Review} \textbf{174} (1968), 1559--1571, \texttt{doi:10.1103/physrev.174.1559}.
+
+\bibitem{WalkerPenrose70} M. Walker and R. Penrose, On quadratic first integrals of the geodesic equations for type {22} spacetimes, \emph{Communications in Mathematical Physics} \textbf{18} (1970), 265--274, \texttt{doi:10.1007/bf01649445}.
+
+\bibitem{Christodoulou70} D. Christodoulou, Reversible and Irreversible Transformations in Black-Hole Physics, \emph{Physical Review Letters} \textbf{25} (1970), 1596--1597, \texttt{doi:10.1103/physrevlett.25.1596}.
+
+\bibitem{ChristodoulouRuffini71} D. Christodoulou and R. Ruffini, Reversible Transformations of a Charged Black Hole, \emph{Physical Review D} \textbf{4} (1971), 3552--3555, \texttt{doi:10.1103/physrevd.4.3552}.
+
+\bibitem{PenroseFloyd71} R. Penrose and R. M. Floyd, Extraction of Rotational Energy from a Black Hole, \emph{Nature Physical Science} \textbf{229} (1971), 177--179, \texttt{doi:10.1038/physci229177a0}.
+
+\bibitem{Hawking71Area} S. W. Hawking, Gravitational Radiation from Colliding Black Holes, \emph{Physical Review Letters} \textbf{26} (1971), 1344--1346, \texttt{doi:10.1103/physrevlett.26.1344}.
+
+\bibitem{BardeenPressTeukolsky72} J. M. Bardeen, W. H. Press, and S. A. Teukolsky, Rotating Black Holes: Locally Nonrotating Frames, Energy Extraction, and Scalar Synchrotron Radiation, \emph{The Astrophysical Journal} \textbf{178} (1972), 347, \texttt{doi:10.1086/151796}.
+
+\bibitem{Teukolsky73} S. A. Teukolsky, Perturbations of a Rotating Black Hole. I. Fundamental Equations for Gravitational, Electromagnetic, and Neutrino-Field Perturbations, \emph{The Astrophysical Journal} \textbf{185} (1973), 635, \texttt{doi:10.1086/152444}.
+
+\bibitem{Wald74} R. M. Wald, Black hole in a uniform magnetic field, \emph{Physical Review D} \textbf{10} (1974), 1680--1685, \texttt{doi:10.1103/physrevd.10.1680}.
+
+\bibitem{KingLasotaKundt75} A. R. King, J. P. Lasota, and W. Kundt, Black holes and magnetic fields, \emph{Physical Review D} \textbf{12} (1975), 3037--3042, \texttt{doi:10.1103/physrevd.12.3037}.
+
+\bibitem{BlandfordZnajek77} R. D. Blandford and R. L. Znajek, Electromagnetic extraction of energy from Kerr black holes, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{179} (1977), 433--456, \texttt{doi:10.1093/mnras/179.3.433}.
+
+\bibitem{MacdonaldThorne82} D. MacDonald and K. S. Thorne, Black-hole electrodynamics: an absolute-space/universal-time formulation, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{198} (1982), 345--382, \texttt{doi:10.1093/mnras/198.2.345}.
+
+\bibitem{BlandfordPayne82} R. D. Blandford and D. G. Payne, Hydromagnetic flows from accretion discs and the production of radio jets, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{199} (1982), 883--903, \texttt{doi:10.1093/mnras/199.4.883}.
+
+\bibitem{BicakJanis85} J. Bi\v{c}\'ak and V. Jani\v{s}, Magnetic fluxes across black holes, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{212} (1985), 899--915, \texttt{doi:10.1093/mnras/212.4.899}.
+
+\bibitem{Chandrasekhar83} S. Chandrasekhar, The Mathematical Theory of Black Holes, \emph{Oxford University Press} (1998), \texttt{doi:10.1093/oso/9780198503705.001.0001}.
+
+\bibitem{NarayanYi94} R. Narayan and I. Yi, Advection-dominated accretion: A self-similar solution, \emph{The Astrophysical Journal} \textbf{428} (1994), L13, \texttt{doi:10.1086/187381}.
+
+\bibitem{BlandfordBegelman99} R. D. Blandford and M. C. Begelman, On the fate of gas accreting at a low rate on to a black hole, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{303} (1999), L1--L5, \texttt{doi:10.1046/j.1365-8711.1999.02358.x}.
+
+\bibitem{FalckeMeliaAgol00} H. Falcke, F. Melia, and E. Agol, Viewing the Shadow of the Black Hole at the Galactic Center, \emph{The Astrophysical Journal} \textbf{528} (2000), L13--L16, \texttt{doi:10.1086/312423}.
+
+\bibitem{LeeWijersBrown00} H. K. Lee, R. A. M. J. Wijers, and G. E. Brown, The Blandford--Znajek process as a central engine for a gamma-ray burst, \emph{Physics Reports} \textbf{325} (2000), 83--114, \texttt{doi:10.1016/s0370-1573(99)00084-8}.
+
+\bibitem{Komissarov01} S. S. Komissarov, Direct numerical simulations of the Blandford-Znajek effect, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{326} (2001), L41--L44, \texttt{doi:10.1046/j.1365-8711.2001.04863.x}.
+
+\bibitem{Teo03} E. Teo, Spherical Photon Orbits Around a Kerr Black Hole, \emph{General Relativity and Gravitation} \textbf{35} (2003), 1909--1926, \texttt{doi:10.1023/a:1026286607562}.
+
+\bibitem{NarayanIgumenshchevAbramowicz03} R. Narayan, I. V. Igumenshchev, and M. A. Abramowicz, Magnetically Arrested Disk: an Energetically Efficient Accretion Flow, \emph{Publications of the Astronomical Society of Japan} \textbf{55} (2003), L69--L72, \texttt{doi:10.1093/pasj/55.6.l69}.
+
+\bibitem{Komissarov04} S. S. Komissarov, Electrodynamics of black hole magnetospheres, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{350} (2004), 427--448, \texttt{doi:10.1111/j.1365-2966.2004.07598.x}.
+
+\bibitem{McKinneyGammie04} J. C. McKinney and C. F. Gammie, A Measurement of the Electromagnetic Luminosity of a Kerr Black Hole, \emph{The Astrophysical Journal} \textbf{611} (2004), 977--995, \texttt{doi:10.1086/422244}.
+
+\bibitem{KomissarovMcKinney07} S. S. Komissarov and J. C. McKinney, The `Meissner effect' and the Blandford--Znajek mechanism in conductive black hole magnetospheres, \emph{Monthly Notices of the Royal Astronomical Society: Letters} \textbf{377} (2007), L49--L53, \texttt{doi:10.1111/j.1745-3933.2007.00301.x}.
+
+\bibitem{Cardoso09Lyapunov} V. Cardoso, A. S. Miranda, E. Berti, H. Witek, and V. T. Zanchin, Geodesic stability, Lyapunov exponents, and quasinormal modes, \emph{Physical Review D} \textbf{79} (2009), 064016, \texttt{doi:10.1103/physrevd.79.064016}.
+
+\bibitem{Tchekhovskoy10} A. Tchekhovskoy, R. Narayan, and J. C. McKinney, Black hole spin and the radio loud/quiet dichotomy of active galactic nuclei, \emph{The Astrophysical Journal} \textbf{711} (2010), 50--63, \texttt{doi:10.1088/0004-637x/711/1/50}.
+
+\bibitem{JohannsenPsaltis10} T. Johannsen and D. Psaltis, Testing the no-hair theorem with observations in the electromagnetic spectrum. II. Black hole images, \emph{The Astrophysical Journal} \textbf{718} (2010), 446--454, \texttt{doi:10.1088/0004-637x/718/1/446}.
+
+\bibitem{Tchekhovskoy11MAD} A. Tchekhovskoy, R. Narayan, and J. C. McKinney, Efficient generation of jets from magnetically arrested accretion on a rapidly spinning black hole, \emph{Monthly Notices of the Royal Astronomical Society: Letters} \textbf{418} (2011), L79--L83, \texttt{doi:10.1111/j.1745-3933.2011.01147.x}.
+
+\bibitem{McKinneyTchekhovskoyBlandford12} J. C. McKinney, A. Tchekhovskoy, and R. D. Blandford, General relativistic magnetohydrodynamic simulations of magnetically choked accretion flows around black holes, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{423} (2012), 3083--3117, \texttt{doi:10.1111/j.1365-2966.2012.21074.x}.
+
+\bibitem{Penna14Meissner} R. F. Penna, Black hole Meissner effect and Blandford-Znajek jets, \emph{Physical Review D} \textbf{89} (2014), 104057, \texttt{doi:10.1103/physrevd.89.104057}.
+
+\bibitem{NathanailContopoulos14} A. Nathanail and I. Contopoulos, Black hole magnetospheres, \emph{The Astrophysical Journal} \textbf{788} (2014), 186, \texttt{doi:10.1088/0004-637x/788/2/186}.
+
+\bibitem{GrallaJacobson14} S. E. Gralla and T. Jacobson, Spacetime approach to force-free magnetospheres, \emph{Monthly Notices of the Royal Astronomical Society} \textbf{445} (2014), 2500--2534, \texttt{doi:10.1093/mnras/stu1690}.
+
+\bibitem{GrallaLupsascaPhilipp16} S. E. Gralla, A. Lupsasca, and M. J. Rodriguez, Electromagnetic jets from stars and black holes, \emph{Physical Review D} \textbf{93} (2016), 044038, \texttt{doi:10.1103/physrevd.93.044038}.
+
+\bibitem{Tsupko17} O. Yu. Tsupko, Analytical calculation of black hole spin using deformation of the shadow, \emph{Physical Review D} \textbf{95} (2017), 104058, \texttt{doi:10.1103/physrevd.95.104058}.
+
+\bibitem{Walker18M87Jet} R. C. Walker, P. E. Hardee, F. B. Davies, C. Ly, and W. Junor, The Structure and Dynamics of the Subparsec Jet in M87 Based on 50 VLBA Observations over 17 Years at 43 GHz, \emph{The Astrophysical Journal} \textbf{855} (2018), 128, \texttt{doi:10.3847/1538-4357/aaafcc}.
+
+\bibitem{GRAVITY18} GRAVITY Collaboration, Detection of the gravitational redshift in the orbit of the star S2 near the Galactic centre massive black hole, \emph{Astronomy \& Astrophysics} \textbf{615} (2018), L15, \texttt{doi:10.1051/0004-6361/201833718}.
+
+\bibitem{Do19SgrA} T. Do et al., Relativistic redshift of the star S0-2 orbiting the Galactic Center supermassive black hole, \emph{Science} \textbf{365} (2019), 664--668, \texttt{doi:10.1126/science.aav8137}.
+
+\bibitem{EHT19M87I} Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole, \emph{The Astrophysical Journal Letters} \textbf{875} (2019), L1, \texttt{doi:10.3847/2041-8213/ab0ec7}.
+
+\bibitem{EHT19M87V} Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. V. Physical Origin of the Asymmetric Ring, \emph{The Astrophysical Journal Letters} \textbf{875} (2019), L5, \texttt{doi:10.3847/2041-8213/ab0f43}.
+
+\bibitem{EHT19M87VI} Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. VI. The Shadow and Mass of the Central Black Hole, \emph{The Astrophysical Journal Letters} \textbf{875} (2019), L6, \texttt{doi:10.3847/2041-8213/ab1141}.
+
+\bibitem{GrallaHolzWald19} S. E. Gralla, D. E. Holz, and R. M. Wald, Black hole shadows, photon rings, and lensing rings, \emph{Physical Review D} \textbf{100} (2019), 024018, \texttt{doi:10.1103/physrevd.100.024018}.
+
+\bibitem{Johnson20PhotonRing} M. D. Johnson et al., Universal interferometric signatures of a black hole's photon ring, \emph{Science Advances} \textbf{6} (2020), eaaz1310, \texttt{doi:10.1126/sciadv.aaz1310}.
+
+\bibitem{GrallaLupsasca20} S. E. Gralla and A. Lupsasca, Lensing by Kerr black holes, \emph{Physical Review D} \textbf{101} (2020), 044031, \texttt{doi:10.1103/physrevd.101.044031}.
+
+\bibitem{GrallaLupsascaMarrone20} S. E. Gralla, A. Lupsasca, and D. P. Marrone, The shape of the black hole photon ring: A precise test of strong-field general relativity, \emph{Physical Review D} \textbf{102} (2020), 124004, \texttt{doi:10.1103/physrevd.102.124004}.
+
+\bibitem{Himwich20Polarization} E. Himwich, M. D. Johnson, A. Lupsasca, and A. Strominger, Universal polarimetric signatures of the black hole photon ring, \emph{Physical Review D} \textbf{101} (2020), 084020, \texttt{doi:10.1103/physrevd.101.084020}.
+
+\bibitem{Palumbo20Beta2} D. C. M. Palumbo, G. N. Wong, and C. Prather, Discriminating Accretion States via Rotational Symmetry in Simulated Polarimetric Images of M87, \emph{The Astrophysical Journal} \textbf{894} (2020), 156, \texttt{doi:10.3847/1538-4357/ab86ac}.
+
+\bibitem{Psaltis20EHT} D. Psaltis et al., Gravitational Test beyond the First Post-Newtonian Order with the Shadow of the M87 Black Hole, \emph{Physical Review Letters} \textbf{125} (2020), 141104, \texttt{doi:10.1103/physrevlett.125.141104}.
+
+\bibitem{EHT21M87VII} Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. VII. Polarization of the Ring, \emph{The Astrophysical Journal Letters} \textbf{910} (2021), L12, \texttt{doi:10.3847/2041-8213/abe71d}.
+
+\bibitem{EHT21M87VIII} Event Horizon Telescope Collaboration, First M87 Event Horizon Telescope Results. VIII. Magnetic Field Structure near The Event Horizon, \emph{The Astrophysical Journal Letters} \textbf{910} (2021), L13, \texttt{doi:10.3847/2041-8213/abe4de}.
+
+\bibitem{Chael21} A. Chael, M. D. Johnson, and A. Lupsasca, Observing the Inner Shadow of a Black Hole: A Direct View of the Event Horizon, \emph{The Astrophysical Journal} \textbf{918} (2021), 6, \texttt{doi:10.3847/1538-4357/ac09ee}.
+
+\bibitem{PerlickTsupko22} V. Perlick and O. Yu. Tsupko, Calculating black hole shadows: Review of analytical studies, \emph{Physics Reports} \textbf{947} (2022), 1--39, \texttt{doi:10.1016/j.physrep.2021.10.004}.
+
+\bibitem{Ripperda22} B. Ripperda et al., Black Hole Flares: Ejection of Accreted Magnetic Flux through 3D Plasmoid-mediated Reconnection, \emph{The Astrophysical Journal Letters} \textbf{924} (2022), L32, \texttt{doi:10.3847/2041-8213/ac46a1}.
+
+\bibitem{EHT22SgrAI} Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole in the Center of the Milky Way, \emph{The Astrophysical Journal Letters} \textbf{930} (2022), L12, \texttt{doi:10.3847/2041-8213/ac6674}.
+
+\bibitem{EHT22SgrAV} Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. V. Testing Astrophysical Models of the Galactic Center Black Hole, \emph{The Astrophysical Journal Letters} \textbf{930} (2022), L16, \texttt{doi:10.3847/2041-8213/ac6672}.
+
+\bibitem{EHT22SgrAVI} Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. VI. Testing the Black Hole Metric, \emph{The Astrophysical Journal Letters} \textbf{930} (2022), L17, \texttt{doi:10.3847/2041-8213/ac6756}.
+
+\bibitem{Broderick22} A. E. Broderick et al., The Photon Ring in M87*, \emph{The Astrophysical Journal} \textbf{935} (2022), 61, \texttt{doi:10.3847/1538-4357/ac7c1d}.
+
+\bibitem{Lu23M87Ring} R. Lu et al., A ring-like accretion structure in M87 connecting its black hole and jet, \emph{Nature} \textbf{616} (2023), 686--690, \texttt{doi:10.1038/s41586-023-05843-w}.
+
+\bibitem{EHT24SgrAVII} Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. VII. Polarization of the Ring, \emph{The Astrophysical Journal Letters} \textbf{964} (2024), L25, \texttt{doi:10.3847/2041-8213/ad2df0}.
+
+\bibitem{EHT24SgrAVIII} Event Horizon Telescope Collaboration, First Sagittarius A* Event Horizon Telescope Results. VIII. Physical Interpretation of the Polarized Ring, \emph{The Astrophysical Journal Letters} \textbf{964} (2024), L26, \texttt{doi:10.3847/2041-8213/ad2df1}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.14}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$M$ & Black-hole gravitational mass & \cref{sec:setup} & \hyperref[nt:Mbh]{p.~\pageref*{nt:Mbh}} \\[4pt]
+$J$ & Black-hole angular momentum & \cref{sec:setup} & \hyperref[nt:Jang]{p.~\pageref*{nt:Jang}} \\[4pt]
+$a$ & Kerr spin parameter $J/M \in [0, M]$ & \cref{sec:setup} & \hyperref[nt:aspin]{p.~\pageref*{nt:aspin}} \\[4pt]
+$\chi$ & Dimensionless Kerr spin $a/M \in [0, 1]$ & \cref{sec:setup} & \hyperref[nt:chispin]{p.~\pageref*{nt:chispin}} \\[4pt]
+$Q$ & Black-hole electric charge & \cref{sec:setup} & \hyperref[nt:Qchg]{p.~\pageref*{nt:Qchg}} \\[4pt]
+$q_e$ & Dimensionless charge ratio $Q/M$ & \cref{sec:setup} & \hyperref[nt:qe]{p.~\pageref*{nt:qe}} \\[4pt]
+$\Sigma$ & Metric function $r^2 + a^2\cos^2\theta$ & \cref{sec:setup} & \hyperref[nt:Sigma]{p.~\pageref*{nt:Sigma}} \\[4pt]
+$\Sigma_+$ & Metric function evaluated on horizon $r_+^2 + a^2\cos^2\theta$ & \cref{sec:wald} & \hyperref[nt:Sigplus]{p.~\pageref*{nt:Sigplus}} \\[4pt]
+$\Delta$ & Horizon function $r^2 - 2Mr + a^2 + Q^2$ & \cref{sec:setup} & \hyperref[nt:Delta]{p.~\pageref*{nt:Delta}} \\[4pt]
+$\mathcal{A}$ & Azimuthal metric factor $(r^2+a^2)^2 - a^2\Delta\sin^2\theta$ & \cref{sec:setup} & \hyperref[nt:Acal]{p.~\pageref*{nt:Acal}} \\[4pt]
+$r_+$ & Outer Kerr event horizon radius $M(1+\kappa)$ & \cref{sec:setup} & \hyperref[nt:rplus]{p.~\pageref*{nt:rplus}} \\[4pt]
+$\kappa$ & Horizon radical $\sqrt{1 - \chi^2} \in [0, 1]$ & \cref{sec:setup} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}} \\[4pt]
+$\Omega_H$ & Horizon angular velocity $a/(2Mr_+)$ & \cref{sec:setup} & \hyperref[nt:OmegaH]{p.~\pageref*{nt:OmegaH}} \\[4pt]
+$\kappa_H$ & Event horizon surface gravity $(r_+ - M)/(2Mr_+)$ & \cref{sec:setup} & \hyperref[nt:kapH]{p.~\pageref*{nt:kapH}} \\[4pt]
+$T_H$ & Horizon Hawking temperature $\kappa_H/(2\pi)$ & \cref{sec:setup} & \hyperref[nt:TH]{p.~\pageref*{nt:TH}} \\[4pt]
+$A_H$ & Event horizon area $8\pi Mr_+$ & \cref{sec:setup} & \hyperref[nt:AH]{p.~\pageref*{nt:AH}} \\[4pt]
+$S_H$ & Bekenstein--Hawking entropy $A_H/4 = 2\pi Mr_+$ & \cref{sec:setup} & \hyperref[nt:SH]{p.~\pageref*{nt:SH}} \\[4pt]
+$\xi$ & Stationary timelike Killing vector $\partial_t$ & \cref{sec:setup} & \hyperref[nt:xivec]{p.~\pageref*{nt:xivec}} \\[4pt]
+$\psi$ & Axisymmetric rotational Killing vector $\partial_\phi$ & \cref{sec:setup} & \hyperref[nt:psivec]{p.~\pageref*{nt:psivec}} \\[4pt]
+$\chi_H$ & Horizon null Killing generator $\xi + \Omega_H\psi$ & \cref{sec:setup} & \hyperref[nt:chiH]{p.~\pageref*{nt:chiH}} \\[4pt]
+$B_0$ & Asymptotic aligned magnetic field strength & \cref{sec:wald} & \hyperref[nt:B0]{p.~\pageref*{nt:B0}} \\[4pt]
+$A_\mu$ & Wald electromagnetic four-potential & \cref{sec:wald} & \hyperref[eq:wald_pot]{Eq.~(\ref*{eq:wald_pot})} \\[4pt]
+$\Phi_B(\chi,Q)$ & Upper-hemisphere horizon magnetic flux & \cref{sec:wald} & \hyperref[nt:PhiB]{p.~\pageref*{nt:PhiB}} \\[4pt]
+$\Delta\Phi_W$ & Horizon Wald electrostatic potential difference & \cref{sec:wald} & \hyperref[nt:DPhiW]{p.~\pageref*{nt:DPhiW}} \\[4pt]
+$Q_W$ & Wald equilibrium charge $2B_0 J$ & \cref{sec:wald} & \hyperref[nt:QW]{p.~\pageref*{nt:QW}} \\[4pt]
+$M_{\irr}$ & Christodoulou irreducible mass $\sqrt{A_H/(16\pi)}$ & \cref{sec:wald} & \hyperref[nt:Mirr]{p.~\pageref*{nt:Mirr}} \\[4pt]
+$f_{\ext}$ & Extractable mass-energy fraction $1 - M_{\irr}/M$ & \cref{sec:wald} & \hyperref[nt:fext]{p.~\pageref*{nt:fext}} \\[4pt]
+$\Omega_F$ & Force-free magnetic field-line angular velocity & \cref{sec:bz} & \hyperref[nt:OmegaF]{p.~\pageref*{nt:OmegaF}} \\[4pt]
+$w_F$ & Dimensionless loading ratio $\Omega_F/\Omega_H \in (0,1)$ & \cref{sec:bz} & \hyperref[nt:wF]{p.~\pageref*{nt:wF}} \\[4pt]
+$P_{\BZ}$ & Blandford--Znajek jet power $-\dot{M}$ & \cref{sec:bz} & \hyperref[eq:bz_pareto]{Eq.~(\ref*{eq:bz_pareto})} \\[4pt]
+$T_{\BZ}$ & Blandford--Znajek spin-down torque $-\dot{J}$ & \cref{sec:bz} & \hyperref[nt:TBZ]{p.~\pageref*{nt:TBZ}} \\[4pt]
+$\eta_{\rev}$ & Instantaneous reversible extraction efficiency $w_F$ & \cref{sec:bz} & \hyperref[nt:etarev]{p.~\pageref*{nt:etarev}} \\[4pt]
+$\kappa_{\BZ}$ & Split-monopole BZ geometric constant $1/(6\pi)$ & \cref{sec:bz} & \hyperref[nt:kapBZ]{p.~\pageref*{nt:kapBZ}} \\[4pt]
+$M_i, M_f$ & Initial and final black-hole masses in spin-down & \cref{sec:bz} & \hyperref[nt:MiMf]{p.~\pageref*{nt:MiMf}} \\[4pt]
+$\chi_i$ & Initial dimensionless Kerr spin before spin-down & \cref{sec:bz} & \hyperref[nt:chii]{p.~\pageref*{nt:chii}} \\[4pt]
+$\kappa_i$ & Initial horizon radical $\sqrt{1 - \chi_i^2}$ & \cref{sec:bz} & \hyperref[nt:kapi]{p.~\pageref*{nt:kapi}} \\[4pt]
+$f_{\BZ}$ & Net extracted jet mass fraction $1 - M_f/M_i$ & \cref{sec:bz} & \hyperref[eq:bz_spindown_exact]{Eq.~(\ref*{eq:bz_spindown_exact})} \\[4pt]
+$\xi$ & Energy-normalized axial impact parameter $L_z/E$ & \cref{sec:shadow} & \hyperref[nt:xiimp]{p.~\pageref*{nt:xiimp}} \\[4pt]
+$\eta$ & Energy-normalized Carter constant $\mathcal{Q}/E^2$ & \cref{sec:shadow} & \hyperref[nt:etacart]{p.~\pageref*{nt:etacart}} \\[4pt]
+$R(r)$ & Kerr radial null-geodesic potential & \cref{sec:shadow} & \hyperref[eq:R_pot]{Eq.~(\ref*{eq:R_pot})} \\[4pt]
+$\theta_o$ & Observer polar inclination angle & \cref{sec:shadow} & \hyperref[nt:thetao]{p.~\pageref*{nt:thetao}} \\[4pt]
+$\alpha$ & Horizontal celestial screen coordinate $-\xi/\sin\theta_o$ & \cref{sec:shadow} & \hyperref[nt:alphabeta]{p.~\pageref*{nt:alphabeta}} \\[4pt]
+$\beta$ & Vertical celestial screen coordinate & \cref{sec:shadow} & \hyperref[nt:alphabeta]{p.~\pageref*{nt:alphabeta}} \\[4pt]
+$r_{\ph}^\pm(\chi)$ & Prograde ($+$) and retrograde ($-$) photon radii & \cref{sec:shadow} & \hyperref[nt:rphpm]{p.~\pageref*{nt:rphpm}} \\[4pt]
+$r_{\ph}^0(\chi)$ & Zero-angular-momentum polar photon radius & \cref{sec:shadow} & \hyperref[nt:rph0]{p.~\pageref*{nt:rph0}} \\[4pt]
+$u$ & Shifted radial coordinate $r - M$ for polar cubic & \cref{sec:shadow} & \hyperref[nt:ucard]{p.~\pageref*{nt:ucard}} \\[4pt]
+$H_{\sh}(\chi)$ & Edge-on vertical shadow height ($6\sqrt{3}\,M$) & \cref{sec:shadow} & \hyperref[nt:Hsh]{p.~\pageref*{nt:Hsh}} \\[4pt]
+$W_{\sh}(\chi)$ & Edge-on horizontal shadow width $[9M, 6\sqrt{3}\,M]$ & \cref{sec:shadow} & \hyperref[nt:Wsh]{p.~\pageref*{nt:Wsh}} \\[4pt]
+$\Delta\alpha_{\cen}$ & Edge-on horizontal shadow centroid shift & \cref{sec:shadow} & \hyperref[nt:acen]{p.~\pageref*{nt:acen}} \\[4pt]
+$\gamma_L$ & General half-orbit photon-ring Lyapunov exponent & \cref{sec:lyapunov} & \hyperref[nt:gammaL]{p.~\pageref*{nt:gammaL}} \\[4pt]
+$\lambda$ & Geodesic Mino time parameter ($d\lambda = d\tau_{\mathrm{aff}}/\Sigma$) & \cref{sec:lyapunov} & \hyperref[nt:lambdaM]{p.~\pageref*{nt:lambdaM}} \\[4pt]
+$\kappa_r$ & Radial instability rate $\sqrt{R''(r_0)/2}$ & \cref{sec:lyapunov} & \hyperref[nt:kapr]{p.~\pageref*{nt:kapr}} \\[4pt]
+$\Theta(\theta)$ & Kerr polar null-geodesic potential & \cref{sec:lyapunov} & \hyperref[nt:Thetapot]{p.~\pageref*{nt:Thetapot}} \\[4pt]
+$G_\theta$ & Polar half-orbit Mino-time period & \cref{sec:lyapunov} & \hyperref[nt:Gtheta]{p.~\pageref*{nt:Gtheta}} \\[4pt]
+$\gamma_\theta$ & Polar half-orbit Lyapunov exponent $\kappa_r G_\theta$ & \cref{sec:lyapunov} & \hyperref[nt:gammath]{p.~\pageref*{nt:gammath}} \\[4pt]
+$\gamma_\phi^\pm$ & Equatorial azimuthal half-orbit Lyapunov exponents & \cref{sec:lyapunov} & \hyperref[nt:gammaphi]{p.~\pageref*{nt:gammaphi}} \\[4pt]
+$\eta_0$ & Polar-orbit Carter constant at $r_0 = r_{\ph}^0(\chi)$ & \cref{sec:lyapunov} & \hyperref[nt:eta0]{p.~\pageref*{nt:eta0}} \\[4pt]
+$K(m)$ & Complete elliptic integral of the first kind & \cref{sec:lyapunov} & \hyperref[nt:Kint]{p.~\pageref*{nt:Kint}} \\[4pt]
+$f^\mu$ & Parallel-transported linear polarization vector & \cref{sec:lyapunov} & \hyperref[nt:fpol]{p.~\pageref*{nt:fpol}} \\[4pt]
+$\kappa_{\mathrm{WP}}$ & Complex Walker--Penrose polarization constant & \cref{sec:lyapunov} & \hyperref[nt:kappaWP]{p.~\pageref*{nt:kappaWP}} \\[4pt]
+$\beta_2^{(n)}$ & Second azimuthal polarization mode of subring $n$ & \cref{sec:lyapunov} & \hyperref[nt:beta2]{p.~\pageref*{nt:beta2}} \\[4pt]
+$D_{\mathrm{face}}(\chi)$ & Face-on ($\theta_o = 0$) circular Kerr shadow diameter & \cref{sec:eht} & \hyperref[nt:Dface]{p.~\pageref*{nt:Dface}} \\[4pt]
+$r_g$ & Gravitational radius $GM/c^2$ & \cref{sec:eht} & \hyperref[nt:rg]{p.~\pageref*{nt:rg}} \\[4pt]
+$\theta_g$ & Angular gravitational radius $GM/(c^2 d)$ & \cref{sec:eht} & \hyperref[nt:thetag]{p.~\pageref*{nt:thetag}} \\[4pt]
+$d$ & Observer distance to black hole & \cref{sec:eht} & \hyperref[nt:dist]{p.~\pageref*{nt:dist}} \\[4pt]
+$\Phi_{\hem}$ & One-hemisphere CGS horizon magnetic flux & \cref{sec:eht} & \hyperref[nt:Phihem]{p.~\pageref*{nt:Phihem}} \\[4pt]
+$S_r$ & Radial Znajek horizon Poynting energy flux & \cref{sec:eht} & \hyperref[nt:Srflux]{p.~\pageref*{nt:Srflux}} \\[4pt]
+$B_n$ & Normal split-monopole magnetic field on horizon & \cref{sec:eht} & \hyperref[nt:Bnfield]{p.~\pageref*{nt:Bnfield}} \\[4pt]
+$\Delta\Phi_H$ & Relativistic horizon Wald EMF $\chi r_g c B_0$ & \cref{sec:eht} & \hyperref[nt:DeltaPhiH]{p.~\pageref*{nt:DeltaPhiH}} \\[4pt]
+$L_{\Edd}$ & Black-hole Eddington luminosity & \cref{sec:eht} & \hyperref[nt:LEdd]{p.~\pageref*{nt:LEdd}} \\[4pt]
+$B_{\Edd}(M)$ & Eddington horizon magnetic field & \cref{sec:eht} & \hyperref[nt:BEdd]{p.~\pageref*{nt:BEdd}} \\[4pt]
+\end{longtable}
+}
+
+\end{document}

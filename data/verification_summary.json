@@ -1,0 +1,73 @@
+{
+  "module1": {
+    "arb_horizon_killing_err": 1.9327859402427763e-109,
+    "arb_meissner_flux_err": 1.8261001328552667e-108,
+    "arb_wald_restoration_err": 1.4967605048723788e-108,
+    "quad_flux_integral_rel_err": 8.464632170826027e-11,
+    "f_ext_kerr_max": 0.292893,
+    "f_ext_rn_max": 0.5,
+    "elapsed_s": 0.006
+  },
+  "module2": {
+    "arb_omegaH_trig_err": 1.7582337638074213e-109,
+    "arb_bz_lhopital_err": 6.524457698870919e-52,
+    "dop853_bz_spindown_max_rel_err": 3.607632254845349e-15,
+    "f_bz_matched_extremal_exact": 0.09205692,
+    "elapsed_s": 0.011
+  },
+  "module3": {
+    "arb_eq_photon_cubic_err": 2.678050835763174e-109,
+    "arb_polar_photon_cubic_err": 5.721352981402974e-109,
+    "arb_spin_invariant_height_err": 2.3665146088369104e-109,
+    "arb_extremal_width_cen_err": 0.0,
+    "float64_opt_height_rel_err": 5.127900497022837e-16,
+    "W_sh_schwarzschild": 10.392305,
+    "W_sh_extremal": 9.0,
+    "aspect_ratio_extremal": 0.866025,
+    "elapsed_s": 0.001
+  },
+  "module4": {
+    "arb_equatorial_lyapunov_id_err": 1.4304369279845824e-107,
+    "arb_polar_potential_err": 6.783518602270006e-108,
+    "quad_polar_elliptic_err": 1.826657351710769e-16,
+    "raytrace_azimuthal_lyap_rel_err": 0.00022943747967946846,
+    "gamma_schw_exact": 3.141593,
+    "gamma_polar_extremal": 2.430896,
+    "demag_schw_exp_minus_pi": 0.043214,
+    "demag_polar_extremal": 0.087958,
+    "elapsed_s": 0.003
+  },
+  "module5": {
+    "arb_bz_cgs_identity_err": 8.6468059435604e-110,
+    "m87_theta_g_uas": 3.819,
+    "m87_shadow_bounds_uas": [
+      34.37,
+      39.69
+    ],
+    "m87_faceon_shadow_bounds_uas": [
+      36.88,
+      39.69
+    ],
+    "m87_eht_observed_uas": [
+      42.0,
+      3.0
+    ],
+    "sgra_theta_g_uas": 4.844,
+    "sgra_shadow_bounds_uas": [
+      43.6,
+      50.35
+    ],
+    "sgra_eht_observed_uas": [
+      48.7,
+      7.0
+    ],
+    "m87_P_bz_30G_chi09_erg_s": 1.6275032799343895e+42,
+    "m87_P_bz_100G_chi09_erg_s": 1.808336977704877e+43,
+    "m87_P_bz_250G_chi09_erg_s": 1.130210611065548e+44,
+    "tchekhovskoy_f_chi09": 1.0468,
+    "m87_wald_emf_100G_chi09_V": 2.589684140753135e+19,
+    "elapsed_s": 0.0
+  },
+  "figures_generated": 12,
+  "total_elapsed_s": 2.134
+}
