@@ -19,7 +19,7 @@ This repository contains the complete LaTeX source, compiled PDF, independent 11
 ## Repository Structure
 
 - `tex/main.tex` — Complete LaTeX manuscript with 62 external Crossref/OpenAlex-verified references + 3 Math Brain references and a linked Table of Notation.
-- `tex/main.pdf` — Compiled PDF manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled PDF manuscript.
 - `tex/figures/fig01_*.pdf` through `fig12_*.pdf` — Twelve publication-grade vector PDF figures.
 - `code/verify_and_plot.py` — Standalone Python verification and figure-generation script (`python-flint`, `numpy`, `scipy`, `matplotlib`).
 - `data/verification_summary.json` — Machine-readable summary of all 110-digit ARB and numerical verification checks.
